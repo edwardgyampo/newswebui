@@ -1,0 +1,13 @@
+.Error {
+    width: 100%;
+    display: grid;
+    align-content: start;
+    justify-content: center;
+    justify-items: center;
+    padding: 1em;
+    gap: 1em;
+}
+
+.Error__message {
+    color: hsl(var(--theme-hsl-color) / .8);
+}

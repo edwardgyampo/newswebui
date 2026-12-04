@@ -1,0 +1,10 @@
+@container (width >=1200px) {
+    .Footer__content {
+        border-left: .1em solid color-mix(in hsl,
+                hsl(var(--theme-hsl-background-color)),
+                hsl(var(--theme-hsl-color)) 10%);
+        border-right: .1em solid color-mix(in hsl,
+                hsl(var(--theme-hsl-background-color)),
+                hsl(var(--theme-hsl-color)) 10%);
+    }
+}

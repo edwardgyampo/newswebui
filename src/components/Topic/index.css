@@ -1,0 +1,136 @@
+.Topic {
+    width: 100%;
+    grid-template-columns: 100%;
+    grid-template-rows: repeat(5, auto);
+    display: inline grid;
+    align-items: start;
+    gap: 1em;
+    cursor: pointer;
+}
+
+.Topic__title {
+    grid-area: 1 / 1 / span 1 / -1;
+    text-transform: capitalize;
+    font-size: 1.6em;
+    font-weight: normal;
+    text-decoration: none;
+}
+
+.Topic__title a {
+    color: currentColor;
+    text-decoration: none;
+}
+
+.Topic__title:hover {
+    background-color: hsl(var(--theme-hsl-color-primary) / .1);
+}
+
+.Topic__description {
+    color: hsl(var(--theme-hsl-color) / .85);
+    font-size: .8em;
+}
+
+.Opinion__authorMessage {
+    color: hsl(var(--theme-hsl-color) / .7);
+}
+
+.Topic__authorFullName {
+    grid-area: 2 / 1 / span 1 / -1;
+}
+
+.Topic__comment {
+    grid-area: 4 / 1 / span 1 / -1;
+    display: inline grid;
+    gap: 1em;
+}
+
+.Topic>.Rule {
+    grid-area: 5 / 1 / span 1 / span 1;
+}
+
+.Topic__image {
+    grid-area: 4 / 1 / span 1 / -1;
+    display: inline flex;
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 5%);
+    aspect-ratio: 3 / 2;
+    border-radius: 1em;
+    overflow: hidden;
+}
+
+.Topic__image .Image {
+    width: 100%;
+    height: 100%;
+}
+
+.Topic__authorFullName {
+    justify-self: start;
+    color: hsl(var(--theme-hsl-color-primary) / .85);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.Topic__authorFullName:hover {
+    text-decoration: underline;
+}
+
+.Topic__moreButton,
+.Opinion__authorFullName {
+    color: hsl(var(--theme-hsl-color) / .6);
+}
+
+.Topic__moreButton {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.Topic--detailed {
+    align-content: start;
+}
+
+.Topic--detailed .Topic__title {
+    grid-area: 1 / 1 / span 1 / -1;
+
+    line-height: 1em;
+}
+
+@container (width < 600px) {
+    .Topic__title {
+        font-size: 1.2em;
+    }
+
+    .Topic--compact {
+        grid-template-rows: repeat(4, auto);
+    }
+
+    .Topic__comment {
+        grid-area: 3 / 1 / span 1 / span 1;
+    }
+}
+
+@container (width >=600px) {
+    .Topic {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .Topic__authorFullName {
+        grid-area: 2 / 1 / span 1 / span 1;
+    }
+
+    .Topic__comment {
+        grid-area: 3 / 1 / span 1 / span 1;
+    }
+
+    .Topic>.Rule {
+        grid-area: 4 / 1 / span 1 / span 1;
+    }
+
+    .Topic__opinion {
+        grid-area: 5 / 1 / span 1 / span 1;
+    }
+
+    .Topic__image {
+        grid-area: 2 / 2 / -1 / span 1;
+    }
+}

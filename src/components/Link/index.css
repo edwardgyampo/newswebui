@@ -1,0 +1,9 @@
+.Link {
+    display: inline flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.Link .Button {
+    text-align: center;
+}

@@ -1,0 +1,27 @@
+.Page {
+    width: 100%;
+    grid-template-columns: 100%;
+    max-width: var(--theme-page-max-width);
+    margin: 0 auto;
+    border-width: 0 .1em 0 .1em;
+    border-style: solid;
+    container-type: inline-size;
+    border-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 10%);
+    transition: max-width 250ms ease-in-out;
+}
+
+.Page__content {
+    width: 100%;
+    height: 100%;
+    grid-template-columns: 100%;
+    opacity: 1;
+    transition: opacity 800ms ease-in;
+}
+
+@starting-style {
+    .Page__content {
+        opacity: 0;
+    }
+}

@@ -1,0 +1,15 @@
+.TrendingArticle__title {
+    font-size: 1em;
+}
+
+.TrendingArticle__caption {
+    font-size: .9em;
+}
+
+.TrendingArticle__authorFullName {
+    font-size: .85em;
+}
+
+.TrendingArticle__publishedOn  {
+    font-size: .7em;
+}

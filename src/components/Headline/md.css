@@ -1,0 +1,10 @@
+@container (width >=900px) {
+    .Headline {
+        grid-template-columns: 14fr auto 6fr;
+    }
+
+    .Headline__rule {
+        width: var(--size);
+        height: 100%;
+    }
+}

@@ -1,0 +1,5 @@
+@container (width >=900px) {
+    .ArticleMenus .Slide {
+        padding: .4em 1em;
+    }
+}

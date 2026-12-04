@@ -1,0 +1,12 @@
+.SelectedParamOptions {
+    display: grid;
+    gap: .5em;
+}
+
+.SelectedParamOptions .Chip {
+    padding-top: .2em;
+    padding-bottom: .2em;
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 20%);
+}

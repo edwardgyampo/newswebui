@@ -1,0 +1,25 @@
+import type { Article } from "../../content/collection/Article/model"
+import { Topic } from "../Topic"
+import { View } from "../View"
+import "./index.css"
+
+export const Headline = (props: {
+    primaryArticle: Article,
+    secondaryArticle: Article
+}) => {
+
+    return <View className="Headline">
+        <Topic
+            className="Headline__topic Headline__primaryTopic"
+            articleProps={props.primaryArticle} />
+
+        <div className="Headline__rule" />
+
+        <div className="Headline__secondaryTopicContainer">
+            <Topic
+                className="Headline__topic Headline__secondaryTopic"
+                articleProps={props.secondaryArticle}
+                variant="compact" />
+        </div>
+    </View>
+}

@@ -1,0 +1,11 @@
+.ButtonBase {
+    display: inline flex;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+}
+
+.ButtonBase:not(:disabled) {
+    cursor: pointer;
+}

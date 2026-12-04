@@ -1,0 +1,24 @@
+.ErrorPage {
+    padding: 1em;
+}
+
+.ErrorPage .Page__content {
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.ErrorPage__code {
+    font-size: 3em;
+    font-weight: bold;
+}
+
+.ErrorPage__message {
+    color: hsl(var(--theme-hsl-color) / .9);
+}
+
+.ErrorPage .Link {
+    margin-top: 1em;
+}

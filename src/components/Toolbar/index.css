@@ -1,0 +1,29 @@
+.Toolbar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 100%;
+}
+
+.Toolbar__container {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    max-width: var(--theme-page-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: .4em 0;
+    border-width: .1em .1em 0 .1em;
+    border-style: solid;
+    border-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 10%);
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 2%);
+    transition: max-width 250ms ease-in-out;
+}
+
+.Toolbar__options .HorizontalList__items {
+    padding: 0 1em;
+    gap: .5em;
+}

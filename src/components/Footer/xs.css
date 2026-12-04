@@ -1,0 +1,31 @@
+.Footer {
+    width: 100%;
+    max-width: var(--theme-page-max-width);
+    place-self: center;
+    justify-content: center;
+    border-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 10%);
+    border-width: .1em 0 .1em 0;
+    border-style: solid;
+    transition: max-width 250ms ease-in-out;
+}
+
+.Footer__content {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    justify-content: stretch;
+    grid-auto-rows: max-content;
+    align-content: start;
+}
+
+.Footer .Link .Button {
+    justify-content: center;
+    border-radius: 0;
+}
+
+.Footer .Link .Button__label {
+    flex: 0;
+}

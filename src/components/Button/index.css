@@ -1,0 +1,65 @@
+.Button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--theme-spacing);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    border-radius: 100em;
+    border: calc(0.2 * var(--theme-spacing)) solid transparent;
+    overflow: hidden;
+    transition:
+        background-color 250ms ease-in-out,
+        color 250ms ease-in-out,
+        letter-spacing 250ms ease-in-out;
+}
+
+.Button:disabled {
+    opacity: .4;
+}
+
+.Button--text {
+    background-color: hsl(var(--theme-hsl-color) / 0.025);
+    color: hsl(var(--theme-hsl-color) / .5);
+}
+
+.Button--text:hover:not(:disabled) {
+    background-color: hsl(var(--theme-hsl-color) / .05);
+    color: hsl(var(--theme-hsl-color) / 1);
+}
+
+.Button--outlined {
+    background-color: transparent;
+    color: hsl(var(--theme-hsl-color) / .5);
+    border: .1em solid hsl(var(--theme-hsl-color) / .05);
+}
+
+.Button--contained {
+    background-color: hsl(var(--theme-hsl-color-primary));
+    color: hsl(var(--theme-hsl-background-color) / 1);
+}
+
+.Button--contained:hover:not(:disabled) {
+    background-color: color-mix(in hsl, hsl(var(--theme-hsl-color-primary)), hsl(var(--theme-hsl-color)) 20%);
+}
+
+.Button--noLabel {
+    padding: calc(0.8 * var(--theme-spacing));
+}
+
+.Button:not(.Button--noLabel) {
+    padding: calc(0.8 * var(--theme-spacing)) calc(1.4 * var(--theme-spacing));
+}
+
+.Button__label {
+    flex: 1;
+    display: flex;
+    width: max-content;
+    justify-content: center;
+    align-items: center;
+}
+
+.Button__icon:not(:where(.Button__startIcon, .Button__endIcon)) {
+    font-size: 1.3em;
+}

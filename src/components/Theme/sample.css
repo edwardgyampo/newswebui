@@ -1,0 +1,16 @@
+html {
+    --theme-spacing: .5em;
+    --theme-page-max-width: 80em;
+    --theme-font-family: Times New Roman, Times, DejaVu Serif, Liberation Serif, Noto Serif, serif;
+    --theme-hsl-color-primary-light: 150deg 60% 40%;
+    --theme-hsl-color-primary-dark: 150deg 20% 55%;
+    --theme-hsl-background-color-dark: 180deg 5% 6%;
+    --theme-hsl-background-color-light: 42deg 30% 98%;
+    --theme-hsl-color-dark: 0deg 0% 100%;
+    --theme-hsl-color-light: 0deg 0% 8%;
+
+    --theme-hsl-color-secondary-light: 0deg 0% 0%;
+    --theme-hsl-color-secondary-dark: 0deg 0% 0%;
+    --theme-hsl-color-accent-light: 0deg 0% 0%;
+    --theme-hsl-color-accent-dark: 0deg 0% 0%;
+}

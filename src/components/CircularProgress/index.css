@@ -1,0 +1,17 @@
+.CircularProgress {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: .1em solid hsl(var(--theme-hsl-color) / .3);
+    border-radius: 50%;
+    border-top-color: currentColor;
+    color: hsl(var(--theme-hsl-color));
+    transform-origin: center;
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    100% {
+        rotate: 360deg;
+    }
+}

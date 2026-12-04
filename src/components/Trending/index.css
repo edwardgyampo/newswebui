@@ -1,0 +1,24 @@
+.Trending {
+    width: 100%;
+    display: inline grid;
+    gap: 1em;
+    justify-self: center;
+    padding: 2em 1em;
+}
+
+.Trending__container {
+    display: grid;
+    gap: 1em;
+}
+
+@container (width >=600px) {
+    .Trending__container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container (width >=900px) {
+    .Trending__container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

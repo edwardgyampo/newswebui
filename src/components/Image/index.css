@@ -1,0 +1,63 @@
+.Image {
+    position: relative;
+    background-color: hsl(var(--theme-hsl-color) / .03);
+    overflow: hidden;
+}
+
+.Image__progress,
+.Image__brokenImage,
+.Image__error {
+    position: absolute;
+}
+
+.Image__progress {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+.Image img {
+    opacity: 0;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    transition: scale 250ms ease-in-out;
+}
+
+.Image--data img {
+    opacity: 1;
+}
+
+.Image__brokenImage,
+.Image__error {
+    top: 0;
+    left: 0;
+}
+
+.Image__brokenImage {
+    background-color: inherit;
+}
+
+.Image__error  {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: .85em;
+    color: hsl(var(--theme-hsl-color-primary) / .5)
+}
+
+.Image__brokenImage.Icon {
+    width: 100%;
+    height: 100%;
+}
+
+.Image__brokenImage.Icon svg {
+    width: 100%;
+    height: 100%;
+    fill: hsl(var(--theme-hsl-color) / .2);
+}

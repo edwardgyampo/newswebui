@@ -1,0 +1,19 @@
+.NothingFound {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.NothingFound__helperText {
+    opacity: .5;
+}
+
+.NothingFound svg {
+    fill: currentColor;
+    width: 8em;
+    aspect-ratio: 1 / 1;
+    opacity: .25;
+}

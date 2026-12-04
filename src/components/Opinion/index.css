@@ -1,0 +1,38 @@
+.Opinion {
+    display: inline flex;
+    gap: 1em;
+}
+
+.Opinion__authorFullName {
+    opacity: .8;
+}
+
+.Opinion__textContainer {
+    display: inline flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3em;
+}
+
+.Opinion__authorMessage {
+    font-size: .8em;
+}
+
+.Opinion__authorAvatar {
+    flex-shrink: 0;
+    display: flex;
+    border-radius: 50%;
+    overflow: hidden;
+    width: 4em;
+    height: 4em;
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 5%);
+}
+
+.Opinion__authorAvatar .Image {
+    width: 100%;
+    height: 100%;
+    display: inline flex;
+    border-radius: inherit;
+}

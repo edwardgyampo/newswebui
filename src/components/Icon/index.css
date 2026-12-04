@@ -1,0 +1,13 @@
+.Icon {
+    width: 1em;
+    height: 1em;
+    display: inline flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.Icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}

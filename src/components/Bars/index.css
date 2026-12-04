@@ -1,0 +1,101 @@
+.Bars {
+    position: relative;
+    font-size: 1em;
+    --width: 1.6em;
+    --height: 1.2em;
+    width: var(--width);
+    height: var(--height);
+    overflow: hidden;
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+    color: hsl(var(--theme-hsl-color) / .75);
+    transition: color 250ms ease;
+}
+
+.Bars:hover {
+    color: hsl(var(--theme-hsl-color) / 1);
+}
+
+.Bars__bar {
+    position: absolute;
+    width: 50%;
+    height: 10%;
+    opacity: 1;
+
+    background-color: currentColor;
+    transition-property: all;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+}
+
+.Bars__bar--1,
+.Bars__bar--3,
+.Bars__bar--5 {
+    border-radius: 100rem 0 0 100rem;
+    right: 50%;
+    transform-origin: right center;
+}
+
+.Bars__bar--2,
+.Bars__bar--4,
+.Bars__bar--6 {
+    border-radius: 0 100rem 100rem 0;
+    left: 50%;
+    transform-origin: left center;
+}
+
+.Bars__bar--1,
+.Bars__bar--2 {
+    top: 0%;
+    translate: 0 50%;
+}
+
+.Bars__bar--3,
+.Bars__bar--4 {
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.Bars__bar--5,
+.Bars__bar--6 {
+    bottom: 0%;
+    translate: 0 -50%;
+}
+
+.Bars--active .Bars__bar--1 {
+    rotate: 45deg;
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.Bars--active .Bars__bar--2 {
+    rotate: -45deg;
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.Bars--active .Bars__bar--3,
+.Bars--active .Bars__bar--4 {
+    opacity: 0;
+}
+
+.Bars--active .Bars__bar--3 {
+    translate: calc(-1 * (var(--width) / 2)) -50%;
+}
+
+.Bars--active .Bars__bar--4 {
+    translate: calc(1 * (var(--width) / 2)) -50%;
+}
+
+.Bars--active .Bars__bar--5 {
+    rotate: -45deg;
+    bottom: 50%;
+    translate: 0 50%;
+}
+
+.Bars--active .Bars__bar--6 {
+    rotate: 45deg;
+    bottom: 50%;
+    translate: 0 50%;
+}

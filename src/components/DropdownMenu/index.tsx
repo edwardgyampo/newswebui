@@ -1,0 +1,123 @@
+import { faker } from "@faker-js/faker";
+import { useContext, useImperativeHandle, useRef, type RefObject } from "react";
+import { type Category } from "../../content/collection/Category/model";
+import { ArticleCard } from "../AritcleCard";
+import { HorizontalList } from "../HorizontalList";
+import { Link } from "../Link";
+import { Loading } from "../Loading";
+import { MenuProvider } from "../Menu/Provider";
+import { MenuBarContext } from "../MenuBar/Provider";
+import { MenuOption } from "../MenuOption";
+import { QuickSearch } from "../QuickSearch";
+import { Slide } from "../Slide";
+import { Toolbar } from "../Toolbar";
+import { View } from "../View";
+import "./index.css";
+import { articles } from "../../content/collection/Article/model";
+
+export type DropdownMenuActions = {
+    showDropdownMenu: Function,
+    hideDropdownMenu: Function,
+    toggleDropdownMenu: Function
+};
+
+export const DropdownMenu = (props: {
+    ref?: React.RefObject<HTMLDivElement | null>,
+    actionsRef: RefObject<DropdownMenuActions | null>
+}) => {
+
+    const menuBarCtx = useContext(MenuBarContext);
+    const innerRef = props.ref || useRef<HTMLDivElement | null>(null);
+
+    useImperativeHandle(props.actionsRef, () => ({
+        showDropdownMenu() {
+            innerRef.current?.classList.add("DropdownMenu--active");
+        },
+        hideDropdownMenu() {
+            innerRef.current?.classList.remove("DropdownMenu--active");
+        },
+        toggleDropdownMenu() {
+            const isActive = innerRef.current?.classList.contains("DropdownMenu--active");
+            innerRef.current?.classList.toggle("DropdownMenu--active", !isActive);
+        },
+    }), [props.actionsRef]);
+
+    const categories = menuBarCtx?.categories;
+
+    return <View
+        className={"DropdownMenu"}
+        ref={innerRef}
+        onTransitionEnd={e => {
+            if (e.propertyName !== 'height') return;
+            const element = e.currentTarget;
+            const style = window.getComputedStyle(element);
+            const height = Number.parseFloat(style.getPropertyValue("height"));
+            const isAnimatedSlides = height !== 0;
+            element.classList.toggle("DropdownMenu--animated-slides", isAnimatedSlides);
+        }}>
+
+        <Toolbar />
+
+        <div className="DropdownMenu__content" >
+
+            {!menuBarCtx?.categories && <Loading />}
+
+            {categories?.map(category => {
+
+                const subCategories = category.children;
+
+                return <Slide
+                    key={faker.string.uuid()}
+                    className="DropdownMenu__primarySlide"
+                    name={category.name.toLowerCase()}>
+                    <MenuProvider defaultOption={subCategories?.[0]?.name.toLowerCase()}>
+
+                        <div className="DropdownMenu__optionsContainer">
+                            <HorizontalList className="DropdownMenu__options">
+                                <Link
+                                    to={`/search?categories=${category.name}`}
+                                    label={`all ${category.name}`.toUpperCase()} />
+
+                                {subCategories?.map((subCategory: Category) =>
+                                    <MenuOption
+                                        key={faker.string.uuid()}
+                                        name={subCategory.name.toLowerCase()}
+                                        label={subCategory.name}
+                                        buttonProps={{
+                                            variant: "outlined",
+                                            'aria-label': "Select subcategory"
+                                        }} />
+                                )}
+                            </HorizontalList>
+                        </div>
+
+                        <div className="Slides ArticleMenus">
+                            {subCategories?.map((subCategory: Category) =>
+                                <Slide
+                                    key={faker.string.uuid()}
+                                    className="DropdownMenu__secondarySlide"
+                                    name={subCategory.name.toLowerCase()}>
+                                    <div className="DropdownMenu__cardsContainer">
+
+                                        {articles.filter(article => {
+                                            return article.categories.filter(category => {
+                                                return category.name === subCategory.name;
+                                            }).length > 0;
+                                        }).slice?.(0, 9).map(article => {
+
+                                            return <ArticleCard
+                                                key={article.id}
+                                                modelProps={article} />
+                                        })}
+                                    </div>
+                                </Slide>
+                            )}
+                        </div>
+                    </MenuProvider>
+                </Slide>
+            })}
+
+            <QuickSearch />
+        </div>
+    </View>
+}

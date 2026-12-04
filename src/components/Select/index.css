@@ -1,0 +1,76 @@
+.Select {
+    font: inherit;
+    padding: .5em 1em;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-radius: inherit;
+}
+
+.Select button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.Select selectedcontent>* {
+    transition: 1s 200ms linear;
+
+    @starting-style {
+        opacity: 0;
+        translate: 0% 100%;
+    }
+}
+
+.Select,
+.Select::picker(select) {
+    appearance: base-select;
+    text-transform: capitalize;
+    line-height: 1.6;
+    border: none;
+    outline: none;
+}
+
+.Select::picker(select) {
+    margin-block-start: .6em;
+    border-radius: .4em;
+}
+
+.Select::picker-icon {
+    display: none;
+}
+
+.Select:open,
+.Select:open::picker(select) {
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 6%);
+}
+
+.Select .picker {
+    display: inline flex;
+    align-items: center;
+}
+
+.Select .picker svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+.Select option {
+    padding: .5em 1em;
+    color: hsl(var(--theme-hsl-color));
+}
+
+.Select:hover,
+.Select option:hover {
+    cursor: pointer;
+}
+
+.Select option:hover {
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 15%);
+}

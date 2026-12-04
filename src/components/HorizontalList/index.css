@@ -1,0 +1,19 @@
+.HorizontalList {
+    width: 100%;
+    overflow-x: scroll;
+    display: inline flex;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.HorizontalList__items {
+    display: inline flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1em;
+}
+
+.HorizontalList::-webkit-scrollbar {
+    display: none;
+}

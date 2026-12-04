@@ -1,0 +1,11 @@
+:where(.IconButton__icon) {
+    display: inline flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:where(.IconButton__icon svg) {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}

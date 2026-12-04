@@ -1,0 +1,5 @@
+@container (width >= 900px) {
+    .DropdownMenu__cardsContainer {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

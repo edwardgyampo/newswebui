@@ -1,0 +1,117 @@
+.Checkbox {
+    --icon-size: calc(2.5 * var(--theme-spacing));
+    -webkit-user-select: none;
+    user-select: none;
+    display: inline grid;
+    grid-template-rows: 100%;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    align-items: center;
+    font-size: 1em;
+    color: hsl(var(--theme-hsl-color) / .7);
+    background-color: hsl(var(--theme-hsl-color) / .05);
+    border: calc(0.2 * var(--theme-spacing)) solid hsl(var(--theme-hsl-color) / .05);
+    border-radius: calc(1.2 * var(--theme-spacing));
+    cursor: pointer;
+    transition: background-color 200ms, border-color 200ms ease-in-out;
+}
+
+.Checkbox:has(.Checkbox__proxyLabel) {
+    gap: .4em;
+    padding: 0 .4em;
+}
+
+.Checkbox:not(:has(.Checkbox__proxyLabel)) {
+    padding: .35em;
+}
+
+.Checkbox:hover {
+    background-color: hsl(var(--theme-hsl-color) / .1);
+    border-color: hsl(var(--theme-hsl-color-primary) / .2);
+}
+
+.Checkbox svg {
+    fill: transparent;
+}
+
+.Checkbox__builtinChecker {
+    position: relative;
+    visibility: hidden;
+    /* appearance: none; */
+    cursor: pointer;
+    font-size: 1em;
+    /* background-color: red; */
+}
+
+.Checkbox__proxyChecker {
+    padding: .2em;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    position: relative;
+    pointer-events: none;
+    display: inline flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    background-color: hsl(var(--theme-hsl-color) / .05);
+    transition: background-color 200ms;
+}
+
+.Checkbox:has(.Checkbox__builtinChecker:checked) {
+    color: hsl(var(--theme-hsl-color-primary));
+    background-color: hsl(var(--theme-hsl-color-primary) / .04);
+}
+
+.Checkbox:has(.Checkbox__builtinChecker:checked) .Checkbox__proxyChecker {
+    background-color: hsl(var(--theme-hsl-color-primary) / .1);
+}
+
+.Checkbox:has(.Checkbox__builtinChecker:checked):has(.Checkbox__proxyLabel) {
+    border-color: hsl(var(--theme-hsl-color-primary) / .5);
+}
+
+.Checkbox:has(.Checkbox__builtinChecker:checked) svg {
+    fill: hsl(var(--theme-hsl-color-primary));
+}
+
+.Checkbox:has(.Checkbox__icon) .Checkbox__proxyChecker {
+    display: none;
+}
+
+.Checkbox__icon {
+    position: relative;
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.Checkbox__icon svg {
+    fill: currentColor;
+    width: 100%;
+    height: 100%;
+}
+
+.Checkbox__builtinChecker,
+.Checkbox__proxyChecker,
+.Checkbox__icon {
+    grid-area: 1 / 2 / -1 / -1;
+    overflow: hidden;
+}
+
+.Checkbox__builtinChecker,
+.Checkbox__proxyChecker {
+    border-radius: .5em;
+}
+
+.Checkbox__builtinLabel,
+.Checkbox__proxyLabel {
+    grid-area: 1 / 1 / -1 / 2;
+    padding: .4em 0;
+}
+
+.Checkbox__proxyLabel {
+    font-size: .85em;
+}
+
+.Checkbox__builtinLabel {
+    visibility: hidden;
+}

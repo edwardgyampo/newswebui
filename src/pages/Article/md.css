@@ -1,0 +1,14 @@
+@container (width >=900px) {
+    .ArticlePage .Page__content {
+        --font-size-title: 2.5em;
+        --font-size-caption: 1.15em;
+    }
+    
+    .ArticlePage .Page__content main {
+        padding: 1.5em 3em;
+    }
+
+    .ArticlePage__recommendedTopics {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,49 @@
+@container (width >=900px) {
+    /**
+    * Below are radical declarations to transform .SearchPageMasterDetail's
+    * own MasterDetail into a "large container" optimized version.
+    **/
+
+    .Page.SearchPage .SearchPageMasterDetail__MasterDetail {
+        grid-template: 1fr / 1fr 2.8fr;
+    }
+
+    .Page.SearchPage .SearchPageMasterDetail__MasterDetail__detail {
+        grid-template-rows: 1fr;
+    }
+
+    .SearchPageMasterDetail__MasterDetail.MasterDetail--master>.MasterDetail__master,
+    .SearchPageMasterDetail__MasterDetail.MasterDetail--master>.MasterDetail__detail,
+    .SearchPageMasterDetail__MasterDetail.MasterDetail--detail>.MasterDetail__master,
+    .SearchPageMasterDetail__MasterDetail.MasterDetail--detail>.MasterDetail__detail {
+        translate: 0 0;
+    }
+
+    .SearchPage .SearchPageMasterDetail__MasterDetail__detail {
+        grid-area: 1 / 1 / -1 / span 1;
+        padding-right: 0;
+    }
+
+    .SearchPage .SearchPageMasterDetail__MasterDetail__master {
+        grid-area: 1 / 2 / -1 / span 1;
+        padding-left: 0;
+    }
+
+    .SearchPage .SearchPageMasterDetail__MasterDetail__slideHeader {
+        display: none;
+    }
+
+    .SearchPageMasterDetail__MasterDetail .Slide:has(.SearchPageFilter) {
+        visibility: revert;
+    }
+
+    .SearchPageMasterDetail__MasterDetail__itemsContainer {
+        display: none;
+    }
+}
+
+@media screen and (width >=900px) {
+    .SearchPage .SearchPageMasterDetail__MasterDetail__slideHeader {
+        display: none;
+    }
+}

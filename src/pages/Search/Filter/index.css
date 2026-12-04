@@ -1,0 +1,62 @@
+.SearchPageFilter__MasterDetail__itemsContainer {
+    display: flex;
+    flex-direction: column;
+    padding: .5em;
+    gap: .5em;
+}
+
+.SearchPageFilter__MasterDetail__itemsContainer .MenuOption {
+    width: 100%;
+}
+
+.SearchPageMasterDetail__MasterDetail__master {
+    padding: 1em;
+}
+
+.SearchPageFilter__MasterDetail__detail {
+    display: flex;
+    height: 100%;
+    gap: 1em;
+    padding: 1em;
+}
+
+.SearchPageFilter .MasterDetail__slide {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+}
+
+.SearchPageFilter__MasterDetail__slideContent {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    grid-area: 2 / 1 / -1 / -1;
+    gap: .5em;
+    overflow: hidden;
+}
+
+.SearchPageFilter__checkboxGrid,
+.SearchPageFilter__dossiersGrid {
+    padding: .5em;
+    padding-right: .41em;
+    width: 100%;
+    height: 100%;
+    gap: .5em;
+    display: grid;
+    align-content: start;
+    overflow-y: scroll;
+}
+
+.SearchPageFilter__searchInput {
+    padding: 0 .5em;
+}
+
+.SearchPageFilter__checkboxGrid {
+    display: grid;
+    grid-auto-rows: max-content;
+    grid-template-columns: repeat(auto-fill, minmax(8em, 1fr));
+}
+
+.SearchPageFilter__checkboxGrid.DossierCheckboxGrid {
+    grid-template-columns: 1fr;
+}

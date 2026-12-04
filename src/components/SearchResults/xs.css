@@ -1,0 +1,29 @@
+.SearchResults {
+    container-type: inline-size;
+    border-radius: .8em;
+    border: .1em solid hsl(var(--theme-hsl-color-primary) / .1);
+    overflow: hidden;
+}
+
+.SearchResults:has(.NothingFound) {
+    display: flex;
+    overflow-y: hidden;
+    padding-right: 0;
+}
+
+.SearchResults__container {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+}
+
+.SearchResults__results {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    align-content: start;
+    gap: .5em;
+    padding: .5em;
+    overflow-y: scroll;
+}

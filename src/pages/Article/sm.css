@@ -1,0 +1,13 @@
+@container (width >=600px) {
+
+    .ArticlePage .Page__content {
+        --font-size-title: 1.8em;
+        --font-size-caption: 1em;
+        /* --font-size-description: 1.1em;
+        --font-size-content: 1.1em; */
+    }
+    
+    .ArticlePage .Page__content main {
+        padding: 1.5em;
+    }
+}

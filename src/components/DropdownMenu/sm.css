@@ -1,0 +1,5 @@
+@container (width >=600px) {
+    .DropdownMenu__cardsContainer {
+        grid-template-columns: 1fr 1fr;
+    }
+}

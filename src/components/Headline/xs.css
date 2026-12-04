@@ -1,0 +1,8 @@
+.Headline {
+    grid-template-columns: 1fr;
+}
+
+.Headline__rule {
+    height: var(--size);
+    width: 100%;
+}

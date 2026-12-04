@@ -1,0 +1,18 @@
+.Pagination ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+    padding: .5em;
+}
+
+.Pagination .Button {
+    padding: 0;
+    width: 2em;
+    height: 2em;
+}
+
+.Pagination__ellipses {
+    display: flex;
+    align-items: flex-end;
+}

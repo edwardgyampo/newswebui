@@ -1,0 +1,7 @@
+.Loading {
+    padding: 1em;
+    display: grid;
+    height: 100%;
+    place-content: center;
+    justify-content: center;
+}

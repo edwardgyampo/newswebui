@@ -1,0 +1,22 @@
+@container (width >=840px) {
+    :has(.DropdownMenu--active) :is(html, body, #root) {
+        overflow: revert;
+    }
+
+    .DropdownMenu--active {
+        --height: 30em;
+    }
+
+    .DropdownMenu__content {
+        overflow: hidden;
+    }
+
+    .DropdownMenu__primarySlide {
+        grid-template-rows: auto 1fr;
+        grid-template-columns: 1fr;
+    }
+
+    .DropdownMenu__cardsContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

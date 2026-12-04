@@ -1,0 +1,14 @@
+.QuickSearch {
+    padding: 1em;
+    display: grid;
+    gap: 1em;
+    grid-template-rows: auto 1fr;
+}
+
+.QuickSearch__searchResults {
+    height: 100%;
+}
+
+.QuickSearch .Link {
+    justify-self: center;
+}

@@ -1,0 +1,49 @@
+import { useContext, type HTMLProps } from "react"
+import { Link } from "react-router"
+import { getAbsoluteImageUrl } from "../../content/collection/Media/model"
+import { Image } from "../Image"
+import { MenuBarContext } from "../MenuBar/Provider"
+import "./index.css"
+import type { Article } from "../../content/collection/Article/model"
+
+export const ArticleCard = (props: HTMLProps<HTMLAnchorElement> & {
+    modelProps: Article
+}) => {
+
+    const menuBarCtx = useContext(MenuBarContext);
+
+    const iconUrl = props.modelProps?.icon?.[0]?.url;
+    const coverUrl = props.modelProps.cover?.media?.[0].formats?.thumbnail?.url;
+
+    const pageUrl = `/article/${props.modelProps.documentId}/${props.modelProps.slug}`;
+
+    return <Link
+        to={pageUrl}
+        className="ArticleCard"
+        onClick={(e) => {
+            menuBarCtx?.actions.close();
+            props.onClick?.(e);
+        }}>
+        <article className="ArticleCard__root">
+            <div className="ArticleCard__imageContainer">
+                <Image
+                    className="ArticleCard__image"
+                    src={coverUrl && getAbsoluteImageUrl({ url: coverUrl })} />
+            </div>
+
+            <div className="ArticleCard__tag">
+                {iconUrl && <Image
+                    className="ArticleCard__tagImage"
+                    src={getAbsoluteImageUrl({ url: iconUrl })} />}
+
+                <div className="ArticleCard__tagLabel">
+                    {props.modelProps.tags?.[0]?.name}
+                </div>
+            </div>
+
+            <h6 className="ArticleCard__title">
+                {props.modelProps.title}
+            </h6>
+        </article>
+    </Link>
+}

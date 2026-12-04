@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {    
+    --theme-font-family: "Raleway", sans-serif;
+    --theme-spacing: .5em;
+    --theme-page-max-width: 60rem;
+    --theme-hsl-color-primary-light: 42deg 100% 30%;
+    --theme-hsl-color-primary-dark: 42deg 100% 80%;
+    --theme-hsl-background-color-dark: 0deg 0% 5%;
+    --theme-hsl-background-color-light: 0deg 0% 100%;
+    --theme-hsl-color-dark: 0deg 0% 100%;
+    --theme-hsl-color-light: 0deg 0% 0%;
+
+    --theme-hsl-color-secondary-light: 58deg 100% 50%;
+    --theme-hsl-color-secondary-dark: 42deg 86% 78%;
+    --theme-hsl-color-accent-light: 136deg 100% 50%;
+    --theme-hsl-color-accent-dark: 42deg 86% 78%;
+}

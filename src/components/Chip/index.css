@@ -1,0 +1,7 @@
+.Chip.Button,
+.Chip.Button:hover {
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 15%);
+    color: inherit;
+}
