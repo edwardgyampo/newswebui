@@ -3,7 +3,7 @@
 :root {    
     --theme-font-family: "Raleway", sans-serif;
     --theme-spacing: .5em;
-    --theme-page-max-width: 60rem;
+    --theme-page-max-width: 80rem;
     --theme-hsl-color-primary-light: 42deg 100% 30%;
     --theme-hsl-color-primary-dark: 42deg 100% 80%;
     --theme-hsl-background-color-dark: 0deg 0% 5%;

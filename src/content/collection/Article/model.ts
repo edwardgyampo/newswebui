@@ -89,13 +89,15 @@ export function searchArticles(args: {
             }
             return false;
         });
-    }
 
-    if (args.filter.categories) {
+        console.log({ afterkeywords: filteredArticles});
+    }
+    
+    if (args.filter.categories && args.filter.categories.length > 0) {
         const regExps = args.filter.categories.map(name => {
             return new RegExp(`${name}`, "i")
         });
-
+        
         filteredArticles = filteredArticles.filter(article => {
             return article.categories.some(category => {
                 return regExps.some(regeExp => {
@@ -103,13 +105,15 @@ export function searchArticles(args: {
                 });
             });
         })
-    }
 
-    if (args.filter.dossiers) {
+        console.log({ filteredByCategories: filteredArticles});
+    }
+    
+    if (args.filter.dossiers && args.filter.dossiers.length > 0) {
         const regExps = args.filter.dossiers.map(name => {
             return new RegExp(`${name}`, "i")
         });
-
+        
         filteredArticles = filteredArticles.filter(article => {
             return article.dossiers.some(dossier => {
                 return regExps.some(regeExp => {
@@ -117,9 +121,10 @@ export function searchArticles(args: {
                 });
             });
         })
+        console.log({ filteredByDossiers: filteredArticles});
     }
 
-    if (args.filter.tags) {
+    if (args.filter.tags && args.filter.tags.length > 0) {
         const regExps = args.filter.tags.map(name => {
             return new RegExp(`${name}`, "i")
         });
@@ -139,9 +144,7 @@ export function searchArticles(args: {
 export function getSampleArticles(args: { qty: number, categories: Category[] }): Article[] {
     return Array(args.qty)
         .fill(0)
-        .map(_ => getSampleArticle({
-            categories: args.categories
-        }));
+        .map(_ => getSampleArticle());
 }
 
 export const AllDossiers: Dossier[] =
@@ -163,7 +166,7 @@ export const AllTags: Tag[] =
     });
 
 
-export function getSampleArticle(args: { categories: Category[] }): Article {
+export function getSampleArticle(): Article {
     const title = faker.lorem.sentence({ min: 2, max: 12 });
 
     const date = faker.date.past();
@@ -173,12 +176,12 @@ export function getSampleArticle(args: { categories: Category[] }): Article {
         id: faker.number.int(),
         categories: faker.helpers.arrayElements(AllCategories, {
             min: 1,
-            max: args.categories.length
+            max: 3
         }),
-        tags: faker.helpers.arrayElements(AllTags, { min: 1, max: 8 }),
+        tags: faker.helpers.arrayElements(AllTags, { min: 1, max: 4 }),
         dossiers: faker.helpers.arrayElements(AllDossiers, {
             min: 1,
-            max: args.categories.length
+            max: 3
         }),
         publishedAt: date.toDateString(),
         createdAt: date.toDateString(),
@@ -194,7 +197,7 @@ export function getSampleArticle(args: { categories: Category[] }): Article {
             }
         })],
         subtitle: faker.lorem.words({ min: 2, max: 4 }),
-        description: faker.lorem.paragraph({ min: 8, max: 8 }),
+        description: faker.lorem.paragraph({ min: 3, max: 6 }),
         authors: [getSampleAuthor()],
         cover: {
             author: {

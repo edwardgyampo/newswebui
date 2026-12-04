@@ -1,10 +1,10 @@
-@container (width >=840px) {
+@container (width >=900px) {
     :has(.DropdownMenu--active) :is(html, body, #root) {
         overflow: revert;
     }
 
     .DropdownMenu--active {
-        --height: 30em;
+        --height: 32em;
     }
 
     .DropdownMenu__content {

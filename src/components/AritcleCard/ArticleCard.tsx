@@ -5,6 +5,8 @@ import { Image } from "../Image/Image"
 import { MenuBarContext } from "../MenuBar/MenuBarProvider"
 import "./ArticleCard.css"
 import type { Article } from "../../content/collection/Article/model"
+import { HorizontalList } from "../HorizontalList"
+import { View } from "../View"
 
 export const ArticleCard = (props: HTMLProps<HTMLAnchorElement> & {
     modelProps: Article
@@ -31,15 +33,21 @@ export const ArticleCard = (props: HTMLProps<HTMLAnchorElement> & {
                     src={coverUrl && getAbsoluteImageUrl({ url: coverUrl })} />
             </div>
 
-            <div className="ArticleCard__tag">
-                {iconUrl && <Image
-                    className="ArticleCard__tagImage"
-                    src={getAbsoluteImageUrl({ url: iconUrl })} />}
+            {/* {iconUrl && <Image
+                className="ArticleCard__tagImage"
+                src={getAbsoluteImageUrl({ url: iconUrl })} />} */}
 
-                <div className="ArticleCard__tagLabel">
-                    {props.modelProps.tags?.[0]?.name}
-                </div>
-            </div>
+            <HorizontalList className="ArticleCard__tags">
+                {props.modelProps.tags.map(tag => {
+                    return <div className="ArticleCard__tag">
+
+                        <div className="ArticleCard__tagLabel">
+                            {tag.name}
+                        </div>
+                    </div>
+                })}
+            </HorizontalList>
+
 
             <h6 className="ArticleCard__title">
                 {props.modelProps.title}

@@ -15,7 +15,7 @@ export function ParamOption(props: {
     } = useSelectParam({ name: props.param });
 
     const isSelected = isSelectedValue({ value: props.name });
-
+    
 
     return <Checkbox
         {...props.checkboxProps}
