@@ -1,5 +1,5 @@
-import { Button, type ButtonProps } from "../Button";
-import "./index.css";
+import { Button, type ButtonProps } from "../Button/Button";
+import "./Error.css";
 
 
 export const Error = (props: {

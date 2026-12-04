@@ -1,6 +1,5 @@
 import { faker } from "@faker-js/faker";
 import { getSampleUserImageUrl } from "../User/model";
-import { CMS_URL } from "../../../cms/server";
 
 export type Media = {
     id: number;
@@ -122,6 +121,6 @@ export function getAbsoluteImageUrl({ url }: { url?: string; }): string | undefi
         new URL(url);
         return url;
     } catch {
-        return `${CMS_URL.replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
+        return undefined;
     }
 }

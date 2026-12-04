@@ -4,8 +4,9 @@ import { useFakeRequest } from "./useFakeRequest";
 export const useCategories = () => {
 
     const request = useFakeRequest({
-        delay: 100,
-        getData: () => categories
+        getData: () => {
+            return categories;
+        }
     });
 
     return request;

@@ -9,7 +9,11 @@ export type FakeRequestArgs<T> = {
 export type FakeRequestState<T> = {
     error: Error | null,
     data: T | null
-}
+};
+
+export const FAKE_REQUEST_DEFAULTS = {
+    DELAY_MS: 1000
+};
 
 export const useFakeRequest = <T>(initialArgs: FakeRequestArgs<T>) => {
     const [error, setError] = useState<Error | null>(null);
@@ -21,7 +25,7 @@ export const useFakeRequest = <T>(initialArgs: FakeRequestArgs<T>) => {
 
     const refetch = useCallback((args: FakeRequestArgs<T> = latestArgsRef.current) => {
         clearTimeout(timeoutId.current);
-        console.log("should be true");
+        latestArgsRef.current = args;
         setLoading(_ => true);
 
         timeoutId.current = setTimeout(() => {
@@ -36,9 +40,10 @@ export const useFakeRequest = <T>(initialArgs: FakeRequestArgs<T>) => {
                     : args.getData()
             );
             setLoading(_ => false);
-        }, args.delay);
+            
+        }, args.delay || FAKE_REQUEST_DEFAULTS.DELAY_MS);
     }, []);
-
+    
     useEffect(() => {
         refetch();
 
@@ -46,7 +51,7 @@ export const useFakeRequest = <T>(initialArgs: FakeRequestArgs<T>) => {
             clearTimeout(timeoutId.current);
         }
     }, [refetch]);
-
+    
     return {
         error,
         data,

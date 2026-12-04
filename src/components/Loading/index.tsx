@@ -1,8 +1,0 @@
-import { CircularProgress } from "../CircularProgress"
-import "./index.css"
-
-export const Loading = () => {
-    return <div className="Loading">
-        <CircularProgress />
-    </div>
-}

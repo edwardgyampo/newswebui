@@ -1,0 +1,72 @@
+
+.MenuBar {
+    display: grid;
+    width: 100%;
+
+    position: relative;
+    z-index: 1;
+
+    border-bottom-width: .1em;
+    border-bottom-style: solid;
+    border-bottom-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 10%);
+}
+
+.MenuBar--sticky {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 0 1em rgb(0 0 0 / .12);
+}
+
+.MenuBar__container {
+    width: 100%;
+    height: var(--height-menu-bar);
+    max-width: var(--theme-page-max-width);
+    display: inline grid;
+    column-gap: 1em;
+    justify-content: space-between;
+    align-content: center;
+    grid-template-columns: auto auto auto;
+    padding: 0 1em;
+    margin: 0 auto;
+
+    border-width: 0 .1em 0 .1em;
+    border-style: solid;
+    border-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 10%);
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)),
+            hsl(var(--theme-hsl-color)) 2%);
+
+    transition: max-width 250ms ease-in-out;
+}
+
+.MenuBar__optionsContainer :has(> .MenuOption) {
+    gap: .5em;
+}
+
+.MenuBar__logoContainer {
+    height: 1.75em;
+    position: relative;
+    display: inline-flex;
+    aspect-ratio: 1 / 1;
+    color: hsl(var(--theme-hsl-color-primary) / 1);
+}
+
+.MenuBar__logoContainer svg {
+    fill: currentColor;
+    height: 1.6em;
+    width: 1.6em;
+}
+
+.MenuBar__logoContainer:hover {
+    cursor: pointer;
+}
+
+.MenuBar__quickTools {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+}

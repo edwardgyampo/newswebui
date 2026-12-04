@@ -1,0 +1,35 @@
+@import url("./Headline.xs.css");
+@import url("./Headline.md.css");
+
+.Headline {
+    container-type: inline-size;
+    width: 100%;
+    display: inline grid;
+    border-bottom: .1em solid hsl(var(--theme-hsl-color) / .05);
+}
+
+.Headline__rule {
+    --size: .1em;
+    background-color: hsl(var(--theme-hsl-color) / .06);
+}
+
+.Headline__topic {
+    transition: background-color 250ms ease-in-out;
+}
+
+.Headline__topic:hover {
+    background-color: hsl(var(--theme-hsl-color) / .01);
+}
+
+.Headline__topic:hover .Topic__image img {
+    scale: 1.1;
+}
+
+.Headline__secondaryTopicContainer {
+    container-type: inline-size;
+    background-color: hsl(var(--theme-hsl-color) / .005);
+}
+
+.Headline__topic {
+    padding: 1em;
+}

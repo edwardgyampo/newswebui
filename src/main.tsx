@@ -2,16 +2,16 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import App from './App.tsx'
-import { ArticlePage } from './pages/Article/index.tsx'
-import { Error } from './pages/Error/index.tsx'
-import { HomePage } from './pages/Home/index.tsx'
-import { SearchPage } from './pages/Search/index.tsx'
+import { ArticlePage } from './pages/ArticlePage/ArticlePage.tsx'
+import { ErrorPage } from './pages/ErrorPage/ErrorPage.tsx'
+import { HomePage } from './pages/HomePage/HomePage.tsx'
+import { SearchPage } from './pages/SearchPage/SearchPage.tsx'
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    errorElement: <Error />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
