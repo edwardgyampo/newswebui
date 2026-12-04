@@ -1,7 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { useContext, useImperativeHandle, useRef, type RefObject } from "react";
 import { type Category } from "../../content/collection/Category/model";
-import { ArticleCard } from "../AritcleCard/ArticleCard";
+import { ArticleCard } from "../ArticleCard/ArticleCard";
 import { HorizontalList } from "../HorizontalList/HorizontalList";
 import { Link } from "../Link/Link";
 import { Loading } from "../Loading/Loading";

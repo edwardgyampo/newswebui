@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { searchArticles, type Article } from "../../content/collection/Article/model"
 import { useFakeRequest } from "../../helpers/useFakeRequest"
-import { ArticleCard } from "../AritcleCard/ArticleCard"
+import { ArticleCard } from "../ArticleCard/ArticleCard"
 import { SearchProvider, type RenderResultsFn } from "../Search/SearchProvider"
 import { Slide } from "../Slide/Slide"
 import { AdvancedSearchLink } from "../AdvancedSearchLink/AdvancedSearchLink"

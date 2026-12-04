@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { searchArticles, type Article } from "../../content/collection/Article/model";
 import { useFakeRequest } from "../../helpers/useFakeRequest";
 import { useSelectParam } from "../../helpers/useSelectParams";
-import { ArticleCard } from "../AritcleCard/ArticleCard";
+import { ArticleCard } from "../ArticleCard/ArticleCard";
 import { SearchProvider } from "../Search/SearchProvider";
 import { SearchPageInput } from "../SearchPageInput/SearchPageInput";
 import { SearchPageResults } from "../SearchPageResults/SearchPageResults";
