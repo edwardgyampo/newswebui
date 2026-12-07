@@ -5,11 +5,11 @@ import { Image } from "../Image/Image"
 import { Link } from "../Link/Link"
 import { View } from "../View/View"
 import "./TrendingArticle.css"
-import type { Article } from "../../content/collection/Article/model"
+import type { ArticleModel } from "../../models/ArticleModel"
 
 export const TrendingArticleSkeleton = (props: {
     variant: "detailed" | "compact",
-    articleProps: Article
+    articleProps: ArticleModel
 }) => {
 
     const { variant = "detailed" } = props;

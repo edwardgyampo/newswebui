@@ -95,6 +95,11 @@
     font-size: var(--font-size-content);
 }
 
+.ArticlePage__richText,
+.ArticlePage__richText p {
+    line-height: 1.4;
+}
+
 .ArticlePage__richText p::first-letter {
     font-size: 1.5em;
     text-transform: uppercase;

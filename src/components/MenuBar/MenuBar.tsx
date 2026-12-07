@@ -1,7 +1,6 @@
 import { faker } from "@faker-js/faker"
 import { useContext, useMemo } from "react"
 import { useNavigate } from "react-router"
-import { getAbsoluteImageUrl } from "../../content/collection/Media/model"
 import { AppContext } from "../App/AppProvider"
 import { Bars } from "../Bars/Bars"
 import { DropdownMenu } from "../DropdownMenu/DropdownMenu"
@@ -40,7 +39,7 @@ export const MenuBar = () => {
                             title="Go to Home Page"
                             alt="Go to Home Page"
                             src={siteRequest?.data?.logo
-                                ? getAbsoluteImageUrl({ url: (siteRequest?.data?.logo[colorScheme === "light" ? "dark" : "light"].url) })
+                                ? siteRequest?.data?.logo[colorScheme === "light" ? "dark" : "light"].url
                                 : (colorScheme === "light" ? "/logo-dark.svg" : "/logo-light.svg")
                             } />}
                     </div>

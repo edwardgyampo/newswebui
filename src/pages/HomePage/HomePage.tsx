@@ -7,8 +7,9 @@ import { StaggeredRender } from "../../components/StaggeredRender/StaggeredRende
 import { Trending } from "../../components/Trending/Trending"
 import { TrendingSkeleton } from "../../components/Trending/TrendingSkeleton"
 import { View } from "../../components/View/View"
-import { AllCategories, getSampleArticles } from "../../content/collection/Article/model"
-import { getSampleHome } from "../../content/single/Home/model"
+import { categories } from "../../data/categories"
+import { generateArticles } from "../../data/generateArticles"
+import { generateHome } from "../../data/generateHome"
 import { useFakeRequest } from "../../helpers/useFakeRequest"
 import "./HomePage.css"
 
@@ -16,12 +17,9 @@ export const HomePage = () => {
 
     const homePageRequest = useFakeRequest({
         getData: () => {
-            return getSampleHome();
+            return generateHome();
         }
-    });
-
-    console.log(homePageRequest);
-    
+    });    
 
 
     return <>
@@ -43,9 +41,9 @@ export const HomePage = () => {
                 <View>
                     <HeadlineSkeleton />
 
-                    <TrendingSkeleton articles={getSampleArticles({
+                    <TrendingSkeleton articles={generateArticles({
                         qty: 6,
-                        categories: AllCategories
+                        categories
                     })} />
 
                 </View>

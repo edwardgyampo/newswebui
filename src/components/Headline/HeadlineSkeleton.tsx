@@ -1,9 +1,9 @@
-import { AllCategories, getSampleArticle } from "../../content/collection/Article/model";
+import { generateArticle } from "../../data/generateArticle";
 import { TopicSkeleton } from "../Topic/TopicSkeleton";
 import { View } from "../View/View";
 import "./Headline.css";
 
-const articleProps = getSampleArticle({ categories: AllCategories });
+const articleProps = generateArticle();
 articleProps.cover.media[0].url = "";
 
 for(let comment of articleProps.comments) {

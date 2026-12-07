@@ -1,11 +1,11 @@
-import type { Article } from "../../content/collection/Article/model"
+import type { ArticleModel } from "../../models/ArticleModel"
 import { Topic } from "../Topic/Topic"
 import { View } from "../View/View"
 import "./Headline.css"
 
 export const Headline = (props: {
-    primaryArticle: Article,
-    secondaryArticle: Article
+    primaryArticle: ArticleModel,
+    secondaryArticle: ArticleModel
 }) => {
 
     return <View className="Headline">

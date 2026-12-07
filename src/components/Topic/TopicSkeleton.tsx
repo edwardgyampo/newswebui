@@ -1,7 +1,6 @@
 import type { HTMLProps } from 'react';
 import { Link as ReactRouterLink, useNavigate } from "react-router";
-import type { Article } from '../../content/collection/Article/model';
-import { getAbsoluteImageUrl } from "../../content/collection/Media/model";
+import type { ArticleModel } from '../../models/ArticleModel';
 import { classNameFromList } from '../../helpers/classNameFromList';
 import { truncateString } from '../../helpers/truncateString';
 import { Image } from "../Image/Image";
@@ -12,7 +11,7 @@ import { View } from "../View/View";
 import "./Topic.css";
 
 interface Props extends HTMLProps<HTMLDivElement> {
-    articleProps: Article;
+    articleProps: ArticleModel;
     variant?: "detailed" | "compact";
 }
 
@@ -31,6 +30,7 @@ export const TopicSkeleton = (props: Props) => {
 
     const pageUrl = `/article/${articleProps.documentId}/${articleProps.slug}`;
     const navigate = useNavigate();
+    const cover = articleProps.cover?.media?.[0];
 
     return <View
         as="article"
@@ -79,8 +79,7 @@ export const TopicSkeleton = (props: Props) => {
             className="Topic__image Skeleton__item">
             <Image
                 className="Topic__image"
-                src={articleProps.cover?.media?.[0]?.url &&
-                    getAbsoluteImageUrl({ url: articleProps.cover?.media?.[0]?.formats?.small.url })}
+                {...cover ? { src: cover.formats?.small.url } : {}}
                 alt="Failed to load image" />
         </ReactRouterLink>
     </View>

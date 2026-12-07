@@ -1,16 +1,16 @@
 import { createContext, useCallback, useEffect, useRef, type PropsWithChildren } from "react";
 import { useLocation } from "react-router";
-import { categories } from "../../content/collection/Article/model";
-import type { Category } from "../../content/collection/Category/model";
+import type { CategoryModel } from "../../models/CategoryModel";
 import type { DropdownMenuActions } from "../DropdownMenu/DropdownMenu";
-import { articles } from "../../content/collection/Article/model";
+import { structuredCategories } from "../../data/structuredCategories";
+import { articles } from "../../data/articles";
 
 export const MenuBarContext = createContext<{
     ref: React.RefObject<HTMLDivElement | null>,
     dropdownMenuActionsRef: React.RefObject<DropdownMenuActions | null>
     barsRef: React.RefObject<HTMLButtonElement | null>,
     dropdownMenuRef: React.RefObject<HTMLDivElement | null>,
-    categories: Category[],
+    categories: CategoryModel[],
     actions: {
         activateBars: () => void,
         deactivateBars: () => void,
@@ -69,7 +69,7 @@ export const MenuBarProvider = (props: PropsWithChildren) => {
         dropdownMenuActionsRef,
         barsRef,
         dropdownMenuRef,
-        categories: categories.filter(category => {
+        categories: structuredCategories.filter(category => {
             return articles.some(article => {
                 return article.categories.filter(articleCategory => {
                     return articleCategory.name === category.name;

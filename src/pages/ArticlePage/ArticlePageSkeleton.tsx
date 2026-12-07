@@ -6,14 +6,14 @@ import { Image } from '../../components/Image/Image';
 import { Link } from '../../components/Link/Link';
 import { Page } from '../../components/Page/Page';
 import { TrendingArticleSkeleton } from '../../components/TrendingArticle/TrendingArticleSkeleton';
-import { articles } from '../../content/collection/Article/model';
-import { getAbsoluteImageUrl } from "../../content/collection/Media/model";
 import { classNameFromList } from '../../helpers/classNameFromList';
 import { formatDate } from '../../helpers/formatDate';
 import "./ArticlePage.css";
+import { articles } from '../../data/articles';
 
 
 const article = faker.helpers.arrayElement(articles);
+const cover = article.cover?.media?.[0];
 
 export const ArticlePageSkeleton = () => {
 
@@ -21,6 +21,7 @@ export const ArticlePageSkeleton = () => {
         `ArticlePage`,
         "Skeleton"
     ]);
+
 
     return <Page
         key={faker.database.mongodbObjectId()}
@@ -66,10 +67,8 @@ export const ArticlePageSkeleton = () => {
             <div className="ArticlePage__imageContainer">
                 <Image
                     className="Skeleton__item"
-                    alt={article.cover?.media?.[0]?.alt}
-                    src={getAbsoluteImageUrl({
-                        url: article.cover?.media?.[0].url
-                    })} />
+                    alt={cover.alt}
+                    {...cover ? { src: cover.formats?.large.url } : {}} />
             </div>
 
             <div className="ArticlePage__imageLabel">

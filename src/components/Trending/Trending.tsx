@@ -1,11 +1,11 @@
-import type { Article } from "../../content/collection/Article/model"
+import type { ArticleModel } from "../../models/ArticleModel"
 import { TrendingArticle } from "../TrendingArticle/TrendingArticle"
 import { View } from "../View/View"
 import "./Trending.css"
 
 export const Trending = (props: {
     variant?: React.ComponentProps<typeof TrendingArticle>['variant'],
-    articles: Article[]
+    articles: ArticleModel[]
 }) => {
 
     const { variant = "detailed" } = props;

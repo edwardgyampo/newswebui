@@ -9,13 +9,14 @@ import { Page } from "../../components/Page/Page"
 import { ScrollTo } from "../../components/ScrollTo/ScrollTo"
 import { StaggeredRender } from "../../components/StaggeredRender/StaggeredRender"
 import { TrendingArticle } from "../../components/TrendingArticle/TrendingArticle"
-import { getArticle, type Article } from "../../content/collection/Article/model"
-import { getAbsoluteImageUrl } from "../../content/collection/Media/model"
-import { getSite, type Site } from "../../content/single/Site/model"
+import { type ArticleModel } from "../../models/ArticleModel"
+import { type SiteModel } from "../../models/SiteModel"
 import { formatDate } from "../../helpers/formatDate"
 import { useFakeRequest } from "../../helpers/useFakeRequest"
 import "./ArticlePage.css"
 import { ArticlePageSkeleton } from "./ArticlePageSkeleton"
+import { getArticleById } from "../../data/getArticleById"
+import { generateSite } from "../../data/generateSite"
 
 export const ArticlePage = () => {
     const navigate = useNavigate();
@@ -23,17 +24,18 @@ export const ArticlePage = () => {
 
     const articleRequestArgs = {
         getData: () => {
-            return getArticle({
+            return getArticleById({
                 documentId: params.id || ""
             })
         }
     };
 
-    const articleRequest = useFakeRequest<Article>(articleRequestArgs);
+    const articleRequest = useFakeRequest<ArticleModel>(articleRequestArgs);
+    const cover = articleRequest.data?.cover?.media?.[0];
 
-    const siteRequest = useFakeRequest<Site>({
+    const siteRequest = useFakeRequest<SiteModel>({
         getData: () => {
-            return getSite();
+            return generateSite();
         }
     });
 
@@ -143,11 +145,11 @@ export const ArticlePage = () => {
                     </div>
 
                     <div className="ArticlePage__imageContainer">
+                        
                         <Image
                             alt={articleRequest.data.cover?.media?.[0]?.alt}
-                            src={getAbsoluteImageUrl({
-                                url: articleRequest.data.cover?.media?.[0].url
-                            })} />
+                            {...cover ? { src: cover.formats?.large.url } : {}} />
+
                     </div>
 
                     <div className="ArticlePage__imageLabel">

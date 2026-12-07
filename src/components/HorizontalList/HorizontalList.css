@@ -1,8 +1,8 @@
 .HorizontalList {
     width: 100%;
+    height: min-content;
     overflow-x: scroll;
     display: inline flex;
-    overflow: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }

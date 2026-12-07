@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export type FakeRequestArgs<T> = {
     fail?: boolean,
     delay?: number,
-    getData: () => T
+    getData: () => T,
 };
 
 export type FakeRequestState<T> = {

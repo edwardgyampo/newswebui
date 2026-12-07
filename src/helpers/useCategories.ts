@@ -1,11 +1,11 @@
-import { categories } from "../content/collection/Article/model";
+import { structuredCategories } from "../data/structuredCategories";
 import { useFakeRequest } from "./useFakeRequest";
 
 export const useCategories = () => {
 
     const request = useFakeRequest({
         getData: () => {
-            return categories;
+            return structuredCategories;
         }
     });
 

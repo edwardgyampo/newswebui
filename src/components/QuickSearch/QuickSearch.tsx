@@ -1,5 +1,5 @@
 import { useRef } from "react"
-import { searchArticles, type Article } from "../../content/collection/Article/model"
+import { type ArticleModel } from "../../models/ArticleModel"
 import { useFakeRequest } from "../../helpers/useFakeRequest"
 import { ArticleCard } from "../ArticleCard/ArticleCard"
 import { SearchProvider, type RenderResultsFn } from "../Search/SearchProvider"
@@ -8,10 +8,11 @@ import { AdvancedSearchLink } from "../AdvancedSearchLink/AdvancedSearchLink"
 import "./QuickSearch.css"
 import { QuickSearchInput } from "../QuickSearchInput/QuickSearchInput"
 import { QuickSearchResults } from "./QuickSearchResults"
+import { searchArticles } from "../../data/searchArticles"
 
 export const QuickSearch = () => {
     const inputRef = useRef<HTMLInputElement>(null);
-    const searchRequest = useFakeRequest<Article[]>({
+    const searchRequest = useFakeRequest<ArticleModel[]>({
         getData: () => {
             return searchArticles({
                 filter: {
@@ -40,7 +41,7 @@ export const QuickSearch = () => {
     </Slide>
 }
 
-const renderResultsFn: RenderResultsFn = (results: Article[]) => {
+const renderResultsFn: RenderResultsFn = (results: ArticleModel[]) => {
 
     return results.map(article =>
         <ArticleCard

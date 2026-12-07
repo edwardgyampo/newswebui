@@ -1,22 +1,17 @@
 import { useContext, type HTMLProps } from "react"
 import { Link } from "react-router"
-import { getAbsoluteImageUrl } from "../../content/collection/Media/model"
+import type { ArticleModel } from "../../models/ArticleModel"
+import { HorizontalList } from "../HorizontalList"
 import { Image } from "../Image/Image"
 import { MenuBarContext } from "../MenuBar/MenuBarProvider"
 import "./ArticleCard.css"
-import type { Article } from "../../content/collection/Article/model"
-import { HorizontalList } from "../HorizontalList"
-import { View } from "../View"
 
 export const ArticleCard = (props: HTMLProps<HTMLAnchorElement> & {
-    modelProps: Article
+    modelProps: ArticleModel
 }) => {
 
     const menuBarCtx = useContext(MenuBarContext);
-
-    const iconUrl = props.modelProps?.icon?.[0]?.url;
     const coverUrl = props.modelProps.cover?.media?.[0].formats?.thumbnail?.url;
-
     const pageUrl = `/article/${props.modelProps.documentId}/${props.modelProps.slug}`;
 
     return <Link
@@ -26,32 +21,23 @@ export const ArticleCard = (props: HTMLProps<HTMLAnchorElement> & {
             menuBarCtx?.actions.close();
             props.onClick?.(e);
         }}>
-        <article className="ArticleCard__root">
-            <div className="ArticleCard__imageContainer">
-                <Image
-                    className="ArticleCard__image"
-                    src={coverUrl && getAbsoluteImageUrl({ url: coverUrl })} />
-            </div>
+        <div className="ArticleCard__imageContainer">
+            <Image className="ArticleCard__image" src={coverUrl} />
+        </div>
 
-            {/* {iconUrl && <Image
-                className="ArticleCard__tagImage"
-                src={getAbsoluteImageUrl({ url: iconUrl })} />} */}
+        <HorizontalList className="ArticleCard__tags">
+            {props.modelProps.tags.map(tag => {
+                return <div className="ArticleCard__tag">
 
-            <HorizontalList className="ArticleCard__tags">
-                {props.modelProps.tags.map(tag => {
-                    return <div className="ArticleCard__tag">
-
-                        <div className="ArticleCard__tagLabel">
-                            {tag.name}
-                        </div>
+                    <div className="ArticleCard__tagLabel">
+                        {tag.name}
                     </div>
-                })}
-            </HorizontalList>
+                </div>
+            })}
+        </HorizontalList>
 
-
-            <h6 className="ArticleCard__title">
-                {props.modelProps.title}
-            </h6>
-        </article>
+        <h6 className="ArticleCard__title">
+            {props.modelProps.title}
+        </h6>
     </Link>
 }

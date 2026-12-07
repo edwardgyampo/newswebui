@@ -2,7 +2,7 @@ import { useContext, type ComponentProps } from "react";
 import { SearchContext } from "../Search/SearchProvider";
 import { SearchInput } from "../SearchInput/SearchInput";
 import { useSelectParam } from "../../helpers/useSelectParams";
-import { searchArticles } from "../../content/collection/Article/model";
+import { searchArticles } from "../../data/searchArticles";
 
 export let timeout_searchKeyword: number = -1;
 

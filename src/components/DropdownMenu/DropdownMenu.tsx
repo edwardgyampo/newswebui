@@ -1,6 +1,6 @@
 import { faker } from "@faker-js/faker";
 import { useContext, useImperativeHandle, useRef, type RefObject } from "react";
-import { type Category } from "../../content/collection/Category/model";
+import { type CategoryModel } from "../../models/CategoryModel";
 import { ArticleCard } from "../ArticleCard/ArticleCard";
 import { HorizontalList } from "../HorizontalList/HorizontalList";
 import { Link } from "../Link/Link";
@@ -13,7 +13,7 @@ import { Slide } from "../Slide/Slide";
 import { Toolbar } from "../Toolbar/Toolbar";
 import { View } from "../View/View";
 import "./DropdownMenu.css";
-import { articles } from "../../content/collection/Article/model";
+import { articles } from "../../data/articles";
 
 export type DropdownMenuActions = {
     showDropdownMenu: Function,
@@ -42,7 +42,12 @@ export const DropdownMenu = (props: {
         },
     }), [props.actionsRef]);
 
-    const categories = menuBarCtx?.categories;
+    // Categories with articles.
+    const categories = menuBarCtx?.categories.filter(c => {
+        return articles.some(a => {
+            return a.categories.some(ac => ac.name === c.name);
+        });
+    });
 
     return <View
         className={"DropdownMenu"}
@@ -64,7 +69,12 @@ export const DropdownMenu = (props: {
 
             {categories?.map(category => {
 
-                const subCategories = category.children;
+                // Subcategories with articles. 
+                const subCategories = category.children.filter(c => {
+                    return articles.some(a => {
+                        return a.categories.some(ac => ac.name === c.name);
+                    });
+                });
 
                 return <Slide
                     key={faker.string.uuid()}
@@ -78,7 +88,7 @@ export const DropdownMenu = (props: {
                                     to={`/search?categories=${category.name}`}
                                     label={`all ${category.name}`.toUpperCase()} />
 
-                                {subCategories?.map((subCategory: Category) =>
+                                {subCategories?.map((subCategory: CategoryModel) =>
                                     <MenuOption
                                         key={faker.string.uuid()}
                                         name={subCategory.name.toLowerCase()}
@@ -92,7 +102,7 @@ export const DropdownMenu = (props: {
                         </div>
 
                         <div className="Slides ArticleMenus">
-                            {subCategories?.map((subCategory: Category) =>
+                            {subCategories?.map((subCategory: CategoryModel) =>
                                 <Slide
                                     key={faker.string.uuid()}
                                     className="DropdownMenu__secondarySlide"
@@ -107,7 +117,8 @@ export const DropdownMenu = (props: {
 
                                             return <ArticleCard
                                                 key={article.id}
-                                                modelProps={article} />
+                                                modelProps={article}
+                                            />
                                         })}
                                     </div>
                                 </Slide>

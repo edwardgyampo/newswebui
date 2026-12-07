@@ -1,15 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { searchDossiers } from "../../data/searchDossiers";
+import { useFakeRequest } from "../../helpers/useFakeRequest";
+import { type DossierModel } from "../../models/DossierModel";
+import { CheckBoxGrid } from "../CheckboxGrid/CheckboxGrid";
 import { ParamOption } from "../ParamOption/ParamOption";
 import { SearchProvider } from "../Search/SearchProvider";
-import { searchDossiers, type Dossier } from "../../content/collection/Dossier/model";
-import { useFakeRequest } from "../../helpers/useFakeRequest";
-import { CheckBoxGrid } from "../CheckboxGrid/CheckboxGrid";
 import { FilterDossiersInput } from "./FilterDossiersInput";
 
 export const FilterDossiers = () => {
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const searchRequest = useFakeRequest<Dossier[]>({
+    const searchRequest = useFakeRequest<DossierModel[]>({
         getData: () => {
             return searchDossiers({
                 filter: {
@@ -19,13 +20,10 @@ export const FilterDossiers = () => {
         }
     });
 
-    useEffect(() => {
-        console.log("filter dossiers", searchRequest);
-    }, [searchRequest]);
 
     return <SearchProvider
         searchRequest={searchRequest}
-        renderResultsFn={(results: Dossier[]) => {
+        renderResultsFn={(results: DossierModel[]) => {
             return results.map((dossier, index) =>
                 <ParamOption
                     name={dossier.title}

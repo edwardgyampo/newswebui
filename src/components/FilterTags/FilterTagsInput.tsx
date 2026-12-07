@@ -1,7 +1,7 @@
 import { useContext, type ComponentProps } from "react";
+import { searchTags } from "../../data/searchTags";
 import { SearchContext } from "../Search/SearchProvider";
 import { SearchInput } from "../SearchInput/SearchInput";
-import { searchTags } from "../../content/collection/Tag/model";
 
 export let timeout_searchKeyword: number = -1;
 

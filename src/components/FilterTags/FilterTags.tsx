@@ -1,15 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { searchTags } from "../../data/searchTags";
+import { useFakeRequest } from "../../helpers/useFakeRequest";
+import { type TagModel } from "../../models/TagModel";
+import { CheckBoxGrid } from "../CheckboxGrid/CheckboxGrid";
 import { ParamOption } from "../ParamOption/ParamOption";
 import { SearchProvider } from "../Search/SearchProvider";
-import { searchTags, type Tag } from "../../content/collection/Tag/model";
-import { useFakeRequest } from "../../helpers/useFakeRequest";
-import { CheckBoxGrid } from "../CheckboxGrid/CheckboxGrid";
 import { FilterTagsInput } from "./FilterTagsInput";
 
 export const FilterTags = () => {
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const searchRequest = useFakeRequest<Tag[]>({
+    const searchRequest = useFakeRequest<TagModel[]>({
         getData: () => {
             return searchTags({
                 filter: {
@@ -19,13 +20,10 @@ export const FilterTags = () => {
         }
     });
 
-    useEffect(() => {
-        console.log("filter tags", searchRequest);
-    }, [searchRequest.loading]);
 
     return <SearchProvider
         searchRequest={searchRequest}
-        renderResultsFn={(results: Tag[]) => {
+        renderResultsFn={(results: TagModel[]) => {
 
             return results.map((tag, index) =>
                 <ParamOption

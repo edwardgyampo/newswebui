@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { searchArticles, type Article } from "../../content/collection/Article/model";
+import { type ArticleModel } from "../../models/ArticleModel";
 import { useFakeRequest } from "../../helpers/useFakeRequest";
 import { useSelectParam } from "../../helpers/useSelectParams";
 import { ArticleCard } from "../ArticleCard/ArticleCard";
@@ -7,15 +7,14 @@ import { SearchProvider } from "../Search/SearchProvider";
 import { SearchPageInput } from "../SearchPageInput/SearchPageInput";
 import { SearchPageResults } from "../SearchPageResults/SearchPageResults";
 import { SelectedParamOptions } from "../SelectedParamOptions/SelectedParamOptions";
+import { searchArticles } from "../../data/searchArticles";
 
 export const SearchPageResultsPanel = () => {
     const ref = useRef<HTMLInputElement>(null);
     const { selectedValues: selectedTags } = useSelectParam({ name: "tags" });
     const { selectedValues: selectedCategories } = useSelectParam({ name: "categories" });
     const { selectedValues: selectedDossiers } = useSelectParam({ name: "dossiers" });
-    
-    console.log(selectedCategories, selectedTags, selectedDossiers);
-    
+        
 
     const searchRequest = useFakeRequest({
         getData: () => {
@@ -36,7 +35,7 @@ export const SearchPageResultsPanel = () => {
 
     return <SearchProvider
         searchRequest={searchRequest}
-        renderResultsFn={(results: Article[]) => {
+        renderResultsFn={(results: ArticleModel[]) => {
             return results.map(article => {
 
                 return <ArticleCard

@@ -90,7 +90,6 @@
     border-bottom: .1em solid color-mix(in hsl,
             hsl(var(--theme-hsl-background-color)),
             hsl(var(--theme-hsl-color)) 10%);
-    /* border: 1px solid red; */
 }
 
 .DropdownMenu__options {

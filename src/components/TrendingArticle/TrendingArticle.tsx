@@ -1,17 +1,16 @@
 import { Link as ReactRouterLink, useNavigate } from "react-router"
+import type { ArticleModel } from "../../models/ArticleModel"
 import { formatDate } from "../../helpers/formatDate"
-import { getAbsoluteImageUrl } from "../../content/collection/Media/model"
 import { truncateString } from "../../helpers/truncateString"
 import { Image } from "../Image/Image"
 import { Link } from "../Link/Link"
 import { View } from "../View/View"
 import "./TrendingArticle.css"
-import type { Article } from "../../content/collection/Article/model"
 
 
 export const TrendingArticle = (props: {
     variant: "detailed" | "compact",
-    articleProps: Article
+    articleProps: ArticleModel
 }) => {
 
     const { variant = "detailed" } = props;
@@ -20,6 +19,8 @@ export const TrendingArticle = (props: {
     const tagUrl = `/search?tags=${props.articleProps.tags?.[0]?.name}`;
     const navigate = useNavigate();
 
+    const cover = props.articleProps?.cover?.media?.[0];
+    const icon = props.articleProps?.icon?.[0];
 
     function hideDropdownMenu() {
         const dropdownMenu = document.querySelector(".DropdownMenu");
@@ -27,6 +28,7 @@ export const TrendingArticle = (props: {
             dropdownMenu.classList.remove("DropdownMenu--active");
         }
     }
+
 
     return <View
         as="article"
@@ -42,21 +44,18 @@ export const TrendingArticle = (props: {
             {props.articleProps.tags?.[0]?.name}
         </ReactRouterLink>
 
-        {variant === "detailed"
-            && <ReactRouterLink to={pageUrl}>
-                <Image
-                    className="TrendingArticle__image"
-                    src={getAbsoluteImageUrl({
-                        url: props.articleProps?.cover?.media?.[0]?.formats?.small?.url
-                    })} />
-            </ReactRouterLink>}
+        {variant === "detailed" && <ReactRouterLink to={pageUrl}>
+
+            <Image
+                className="TrendingArticle__image"
+                {...cover ? { src: cover.formats?.small?.url } : {}} />
+
+        </ReactRouterLink>}
 
         {props.articleProps?.subtitle && <h6 className="TrendingArticle__caption">
             {props.articleProps?.icon?.[0]?.url && <Image
                 className="TrendingArticle__captionImage"
-                src={getAbsoluteImageUrl({
-                    url: props.articleProps?.icon?.[0]?.url
-                })} />}
+                {...icon ? { src: icon.formats?.small?.url } : {}} />}
 
             <span className="TrendingArticle__captionText">
                 {props.articleProps?.subtitle}

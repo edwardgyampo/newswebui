@@ -1,5 +1,6 @@
+import type { JSX } from "react";
 
-export type BlocksContent = string;
+export type BlocksContent = JSX.Element;
 
 export type BlocksRendererProps = { content: any };
 
