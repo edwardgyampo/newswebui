@@ -1,4 +1,3 @@
-.DropdownMenu--active,
 .DropdownMenu--active:has(.MenuOption[name="quicksearch"].MenuOption--active) {
     --height: calc(100dvh - var(--height-menu-bar));
 }
