@@ -7,6 +7,10 @@
         --height: 30em;
     }
 
+    .DropdownMenu--active:where(:has(.QuickSearch.Slide--active)) {
+        --height: calc(100dvh - var(--height-menu-bar));
+    }
+
     .DropdownMenu__content {
         overflow: hidden;
     }
