@@ -15,25 +15,26 @@ export const SearchResults = (props: HTMLProps<HTMLDivElement> & {
         className,
         "SearchResults"
     ].filter(c => c).join(" ");
-    
+
 
     return <div
         {...remainderProps}
         className={_className}>
 
-
         <div className="SearchResults__container">
             {searchCtx?.searchRequest.loading && <Loading />}
 
-            {!searchCtx?.searchRequest.loading && searchCtx?.searchRequest.data
-                && searchCtx?.resultsRendered?.length > 0
+            {!searchCtx?.searchRequest.loading
+                && searchCtx?.resultsRendered?.length === 0
+                && <NothingFound />}
+
+            {!searchCtx?.searchRequest.loading
+                && searchCtx?.searchRequest.data
                 && <div className="SearchResults__results">
                     {searchCtx?.resultsRendered}
                 </div>}
 
-            {searchCtx?.resultsRendered?.length === 0 && <NothingFound />}
-
-            <SearchPagination 
+            <SearchPagination
                 paginationProps={paginationProps} />
         </div>
 
