@@ -27,7 +27,7 @@ export const ArticleCard = (props: HTMLProps<HTMLAnchorElement> & {
 
         <HorizontalList className="ArticleCard__tags">
             {props.modelProps.tags.map(tag => {
-                return <div className="ArticleCard__tag">
+                return <div key={tag.id} className="ArticleCard__tag">
 
                     <div className="ArticleCard__tagLabel">
                         {tag.name}

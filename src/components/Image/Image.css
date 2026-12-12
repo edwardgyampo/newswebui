@@ -6,6 +6,7 @@
 
 .Image__progress,
 .Image__brokenImage,
+.Image__blankImage,
 .Image__error {
     position: absolute;
 }
@@ -31,13 +32,33 @@
 }
 
 .Image__brokenImage,
+.Image__blankImage,
 .Image__error {
     top: 0;
     left: 0;
 }
 
-.Image__brokenImage {
+.Image__brokenImage,
+.Image__blankImage {
+    opacity: 0;
     background-color: inherit;
+    width: 100%;
+    height: 100%;
+}
+
+.Image--error .Image__brokenImage{
+    opacity: 1;
+}
+
+.Image--loading .Image__blankImage{
+    opacity: 1;
+}
+
+.Image__brokenImage svg,
+.Image__blankImage svg {
+    width: 100%;
+    height: 100%;
+    fill: hsl(var(--theme-hsl-color) / .2);
 }
 
 .Image__error  {
@@ -49,15 +70,4 @@
     text-align: center;
     font-size: .85em;
     color: hsl(var(--theme-hsl-color-primary) / .5)
-}
-
-.Image__brokenImage.Icon {
-    width: 100%;
-    height: 100%;
-}
-
-.Image__brokenImage.Icon svg {
-    width: 100%;
-    height: 100%;
-    fill: hsl(var(--theme-hsl-color) / .2);
 }

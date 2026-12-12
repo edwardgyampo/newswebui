@@ -1,7 +1,7 @@
 import { useState, type HTMLProps } from "react";
 import { CircularProgress } from "../CircularProgress/CircularProgress";
-import "./Image.css";
 import { Icon } from "../Icon/Icon";
+import "./Image.css";
 
 type ImageProps = HTMLProps<HTMLImageElement>;
 
@@ -10,11 +10,11 @@ export const Image = (props: ImageProps) => {
 
     const [{ loading, data, error }, setState] = useState<{
         loading: boolean,
-        error: Error[],
+        error: Error | null,
         data: string | null | undefined
     }>({
         loading: Boolean(props.src),
-        error: Boolean(props.src) ? [] : [new Error(`No "src" attribute`)],
+        error: Boolean(props.src) ? null : new Error(`No "src" attribute`),
         data: null
     });
 
@@ -23,34 +23,36 @@ export const Image = (props: ImageProps) => {
         "Image",
         loading ? "Image--loading" : "",
         data ? "Image--data" : "",
-        error.length > 0 ? "Image--error" : ""
+        error ? "Image--error" : ""
     ].filter(c => c).join(" ");
 
     return <div
         className={composedClassName}
-        title={error.length > 0 ? error[0].message : undefined}>
+        {...error ? { title: error.message } : {}}
+        {...loading ? { title: "Image Loading" } : {} }>
 
-        {!error && loading && <CircularProgress className="Image__progress" />}
+        <Icon className="Image__blankImage" name="Image" />
 
         <Icon className="Image__brokenImage" name="BrokenImage" />
 
-        {error.length > 0 && <span className="Image__error">
+        {!error && loading && <CircularProgress className="Image__progress" />}
+
+        {error && <span className="Image__error">
             {/* {error[0].message} */}
         </span>}
 
         <img
             {...builtinProps}
             loading="lazy"
-            {...props.src ? { src: props.src } : {} }
             onLoad={() => setState(s => ({
                 ...s,
-                error: [],
+                error: null,
                 loading: false,
                 data: props.src
             }))}
             onError={() => setState(s => ({
                 ...s,
-                error: [...error, new Error(`Not received`)],
+                error: new Error(`Image Not Found`),
                 loading: false,
                 data: null
             }))} />
