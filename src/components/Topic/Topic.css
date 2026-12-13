@@ -6,9 +6,7 @@
     align-items: start;
     gap: 1em;
     cursor: pointer;
-    border: .12em dotted color-mix(in hsl,
-            hsl(var(--theme-hsl-background-color)),
-            hsl(var(--theme-hsl-color)) 10%);
+    border: .12em dashed transparent;
     transition: background-color 250ms ease-in-out;
 }
 
