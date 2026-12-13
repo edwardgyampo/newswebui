@@ -98,12 +98,19 @@
 .ArticlePage__richText,
 .ArticlePage__richText p {
     line-height: 1.4;
+    color: color-mix(in hsl, hsl(var(--theme-hsl-color-primary)) 15%, hsl(var(--theme-hsl-color)) 85%);
 }
 
 .ArticlePage__richText p::first-letter {
-    font-size: 1.5em;
+    font-size: 1.6em;
     text-transform: uppercase;
     font-weight: bold;
+    color: hsl(var(--theme-hsl-color-primary));
+}
+
+.ArticlePage__richText p::first-line {
+    font-size: 1.2em;
+    color: color-mix(in hsl, hsl(var(--theme-hsl-color-primary)) 65%, hsl(var(--theme-hsl-color)) 35%);
 }
 
 .ArticlePage__richText :is(h1, h2, h3, h4, h5, h6) {

@@ -13,14 +13,6 @@
     background-color: hsl(var(--theme-hsl-color) / .06);
 }
 
-.Headline__topic {
-    transition: background-color 250ms ease-in-out;
-}
-
-.Headline__topic:hover {
-    background-color: hsl(var(--theme-hsl-color) / .01);
-}
-
 .Headline__topic:hover .Topic__image img {
     scale: 1.1;
 }

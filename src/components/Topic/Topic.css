@@ -6,6 +6,15 @@
     align-items: start;
     gap: 1em;
     cursor: pointer;
+    border: .12em dashed hsl(var(--theme-hsl-color) / .05);
+    transition: background-color 250ms ease-in-out;
+}
+
+.Topic:hover {
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)) 98%,
+            hsl(var(--theme-hsl-color)) 2%);
+    border-color: hsl(var(--theme-hsl-color-primary) / .2);
 }
 
 .Topic__title {
@@ -14,15 +23,16 @@
     font-size: 1.6em;
     font-weight: normal;
     text-decoration: none;
+    transition: text-shadow 200ms ease;
+}
+
+.Topic:hover .Topic__title {
+    text-shadow: 0 0 .3em hsl(var(--theme-hsl-color-primary) / 1);
 }
 
 .Topic__title a {
     color: currentColor;
     text-decoration: none;
-}
-
-.Topic__title:hover {
-    background-color: hsl(var(--theme-hsl-color-primary) / .1);
 }
 
 .Topic__description {

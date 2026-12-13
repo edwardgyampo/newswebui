@@ -15,7 +15,7 @@ export function generateMedia(args: {
 }): MediaModel {
     return {
         alt: faker.lorem.words({ min: 1, max: 3 }),
-        caption: faker.lorem.words({ min: 2, max: 5 }),
+        caption: faker.lorem.sentence({ min: 2, max: 5 }),
         documentId: faker.database.mongodbObjectId(),
         id: faker.number.int(),
         url: args.type === "avatar"
