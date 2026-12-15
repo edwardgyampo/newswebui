@@ -4,6 +4,8 @@ Custom-built news/blog UI
 
 **[Live Preview UI](https://newswebui.netlify.app)**
 
+![NewsWebUI Preview](https://otagungu.sirv.com/My%20Github/newswebui-a.png)
+
 
 ## Highlights
 
