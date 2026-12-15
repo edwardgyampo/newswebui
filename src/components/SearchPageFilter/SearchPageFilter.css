@@ -1,32 +1,32 @@
-.SearchPageFilter__MasterDetail__itemsContainer {
+.SearchPageFilterDualViewMaster__items {
     display: flex;
     flex-direction: column;
     padding: .5em;
     gap: .5em;
 }
 
-.SearchPageFilter__MasterDetail__itemsContainer .MenuOption {
+.SearchPageFilterDualViewMaster__items .MenuOption {
     width: 100%;
 }
 
-.SearchPageMasterDetail__MasterDetail__master {
+.SearchPageMasterDetailDualViewMaster {
     padding: 1em;
 }
 
-.SearchPageFilter__MasterDetail__detail {
+.SearchPageFilterDualViewDetail {
     display: flex;
     height: 100%;
     gap: 1em;
     padding: 1em;
 }
 
-.SearchPageFilter .MasterDetail__slide {
+.SearchPageFilterDualViewSlide {
     display: grid;
     grid-template-rows: auto 1fr;
     overflow: hidden;
 }
 
-.SearchPageFilter__MasterDetail__slideContent {
+.SearchPageFilterDualViewSlide__content {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;

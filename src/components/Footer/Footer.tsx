@@ -7,6 +7,7 @@ import type { ButtonProps } from "../Button/Button"
 export const Footer = () => {
     const { siteRequest } = useContext(AppContext);
 
+
     return <footer className="Footer">
         <div className="Footer__content">
             {siteRequest?.data?.bio.profiles.map((profile, i) =>

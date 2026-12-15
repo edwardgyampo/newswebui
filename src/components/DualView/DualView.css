@@ -1,4 +1,4 @@
-.MasterDetail {
+.DualView {
     display: grid;
     width: 100%;
     min-height: 100%;
@@ -8,34 +8,34 @@
     container-type: inline-size;
 }
 
-.MasterDetail__master,
-.MasterDetail__detail {
+.DualViewMaster,
+.DualViewDetail {
     translate: 0 0;
     transition: translate 250ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.MasterDetail--master>.MasterDetail__master {
+.DualView--master>.DualViewMaster {
     translate: 0 0;
 }
 
-.MasterDetail--master>.MasterDetail__detail {
+.DualView--master>.DualViewDetail {
     translate: 100% 0;
 }
 
-.MasterDetail--detail>.MasterDetail__master {
+.DualView--detail>.DualViewMaster {
     translate: -100% 0;
 }
 
-.MasterDetail--detail>.MasterDetail__detail {
+.DualView--detail>.DualViewDetail {
     translate: 0 0;
 }
 
-.MasterDetail__master {
+.DualViewMaster {
     grid-area: 1 / 1 / -1 / -1;
     overflow: hidden;
 }
 
-.MasterDetail__detail {
+.DualViewDetail {
     grid-area: 1 / 1 / -1 / -1;
     position: relative;
     overflow: hidden;
@@ -43,24 +43,24 @@
     width: 100%;
 }
 
-.MasterDetail__backButton {
-    justify-self: start;
-}
-
-.MasterDetail__slidesContainer {
+.DualViewDetail {
     position: relative;
     height: 100%;
     overflow: hidden;
 }
 
-.MasterDetail .Slide {
+.DualViewBackButton {
+    justify-self: start;
+}
+
+.DualViewSlide {
     animation-duration: 0s;
     display: flex;
     flex-direction: column;
     gap: .5em;
 }
 
-.MasterDetail__slideHeader {
+.DualViewSlide__header {
     text-transform: uppercase;
     width: 100%;
     display: flex;
@@ -69,7 +69,7 @@
     font-weight: bold;
 }
 
-.MasterDetail__slideContent {
+.DualViewSlide__content {
     width: 100%;
     height: 100%;
 }

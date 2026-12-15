@@ -86,8 +86,8 @@
     font-weight: normal;
     grid-area: 2 / 2 / span 1 / span 1;
     color: hsl(var(--theme-hsl-color));
+    line-height: 1.4;
 }
-
 
 .ArticleCard__tagLabel,
 .ArticleCard__title {

@@ -36,7 +36,7 @@
     font-size: var(--font-size-caption);
     text-transform: capitalize;
     font-weight: bold;
-    color: hsl(var(--theme-hsl-color) / .8);
+    color: hsl(var(--theme-hsl-color) / .6);
 }
 
 .ArticlePage__title {
@@ -58,15 +58,13 @@
     border-radius: 1em;
 }
 
-.ArticlePage__publishedOn {
-    color: hsl(var(--theme-hsl-color) / .8);
-}
-
-.ArticlePage__description,
+.ArticlePage__publishedOn,
 .ArticlePage__richText,
 .ArticlePage__authorLabel,
-.ArticlePage__imageLabel {
-    color: hsl(var(--theme-hsl-color) / .8);
+.ArticlePage__imageTitle,
+.ArticlePage__imageAuthor {
+    transition: color;
+    color: hsl(var(--theme-hsl-color) / .6);
 }
 
 .ArticlePage__authorFullName,
@@ -74,16 +72,15 @@
     color: currentColor;
     font-weight: bold;
     cursor: pointer;
-}
-
-.ArticlePage__authorFullName:hover,
-.ArticlePage__imageAuthorFullName:hover {
-    text-decoration: underline;
+    text-decoration: none;
+    transition: text-shadow 200ms ease;
 }
 
 .ArticlePage__description {
     font-size: var(--font-size-description);
     max-width: 33.75em;
+    color: hsl(var(--theme-hsl-color) / .9);
+    line-height: 1.4;
 }
 
 .ArticlePage__richText {
@@ -131,16 +128,25 @@
     padding: .6em;
 }
 
-.ArticlePage__imageAuthor {
+.ArticlePage__imageTitle {
+    display: inline grid;
+    align-content: end;
     padding: .2em .4em;
+    border-radius: .5em;
     border: .1em solid color-mix(in hsl, hsl(var(--theme-hsl-background-color)), hsl(var(--theme-hsl-color)) 10%);
 }
 
-.ArticlePage__imageAuthorFullName:hover {
-    cursor: pointer;
+.ArticlePage__imageAuthor {
+    padding: .2em .4em;
+    border-radius: .5em;
+    border: .1em solid color-mix(in hsl, hsl(var(--theme-hsl-background-color)), hsl(var(--theme-hsl-color)) 10%);
 }
 
-
+.ArticlePage__authorFullName:hover,
+.ArticlePage__imageAuthorFullName:hover {
+    cursor: pointer;
+    text-shadow: 0 0 .3em hsl(var(--theme-hsl-color-primary) / 1);
+}
 
 .ArticlePage__recommended {
     margin-top: 8em;

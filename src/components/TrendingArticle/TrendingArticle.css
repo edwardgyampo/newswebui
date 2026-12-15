@@ -71,8 +71,9 @@
 }
 
 .TrendingArticle__captionImage {
-    width: 1em;
-    height: 1em;
+    width: 2em;
+    height: 2em;
+    border-radius: .5em;
     background-color: hsl(var(--theme-hsl-color) / .1);
 }
 

@@ -11,19 +11,20 @@
     overflow: hidden;
 }
 
-.SearchPage .SearchPageMasterDetail__MasterDetail__master {
+.SearchPageDualViewMaster {
     align-content: start;
     display: flex;
     flex-direction: column;
     gap: .5em;
+    padding: 1em;
 }
 
-.SearchPage .MasterDetail__master .MenuOption {
+.SearchPageDualViewMaster .MenuOption {
     padding-left: 1em;
     padding-right: 1em;
 }
 
-.SearchPageMasterDetail {
+.SearchPageDualView {
     width: 100%;
     height: 100%;
     border-radius: 0;
@@ -31,7 +32,7 @@
     container-name: SearchPageContainer;
 }
 
-.SearchPageMasterDetail__MasterDetail__detail {
+.SearchPageDualViewDetail {
     padding: 1em;
     display: grid;
     grid-template-rows: 1fr;
@@ -47,14 +48,28 @@
             hsl(var(--theme-hsl-color)) 10%);
 }
 
-.SearchPageFilter__MasterDetail__slideHeader {
+.SearchPageFilterDualViewSlide__header {
     padding: .5em;
-    color:  hsl(var(--theme-hsl-color-primary));
+    color: hsl(var(--theme-hsl-color-primary));
 }
 
 .SearchPage__results {
     grid-area: 2 / 2 / span 1 / span 1;
     flex: 1;
+}
+
+.SearchPage__pagination {
+    grid-area: 1 / 1 / -1 / -1;
+    align-self: end;
+    justify-self: center;
+    margin-bottom: 1em;
+    justify-content: center;
+    border-radius: 1em;
+    background-color: color-mix(in hsl,
+            hsl(var(--theme-hsl-background-color)) 90%,
+            hsl(var(--theme-hsl-color) / .5) 10%);
+    border: .1em solid hsl(var(--theme-hsl-color-primary) / .2);
+    z-index: 1;
 }
 
 .DossierChip {

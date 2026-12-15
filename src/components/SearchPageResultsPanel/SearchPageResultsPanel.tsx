@@ -1,20 +1,22 @@
 import { useEffect, useRef } from "react";
-import { type ArticleModel } from "../../models/ArticleModel";
+import { searchArticles } from "../../data/searchArticles";
 import { useFakeRequest } from "../../helpers/useFakeRequest";
 import { useSelectParam } from "../../helpers/useSelectParams";
+import { type ArticleModel } from "../../models/ArticleModel";
 import { ArticleCard } from "../ArticleCard/ArticleCard";
 import { SearchProvider } from "../Search/SearchProvider";
 import { SearchPageInput } from "../SearchPageInput/SearchPageInput";
-import { SearchPageResults } from "../SearchPageResults/SearchPageResults";
+import { SearchResults } from "../SearchResults";
 import { SelectedParamOptions } from "../SelectedParamOptions/SelectedParamOptions";
-import { searchArticles } from "../../data/searchArticles";
+
 
 export const SearchPageResultsPanel = () => {
     const ref = useRef<HTMLInputElement>(null);
+    const { setSelectedValues: setSelectedPages } = useSelectParam({ name: "page" });
     const { selectedValues: selectedTags } = useSelectParam({ name: "tags" });
     const { selectedValues: selectedCategories } = useSelectParam({ name: "categories" });
     const { selectedValues: selectedDossiers } = useSelectParam({ name: "dossiers" });
-        
+
 
     const searchRequest = useFakeRequest({
         getData: () => {
@@ -48,6 +50,12 @@ export const SearchPageResultsPanel = () => {
 
         <SearchPageInput />
 
-        <SearchPageResults />
+        <SearchResults
+            className="SearchPage__results"
+            paginationProps={{
+                onChangePage: (page) => {
+                    setSelectedPages({ values: [page.toString()] });
+                }
+            }} />
     </SearchProvider>
 }

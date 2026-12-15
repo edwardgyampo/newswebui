@@ -1,11 +1,11 @@
 import { faker } from "@faker-js/faker";
-import { categories } from "./categories";
-import { tags } from "./tags";
-import { dossiers } from "./dossiers";
 import { type ArticleModel } from "../models/ArticleModel";
-import { generateAvatar } from "./generateAvatar";
+import { categories } from "./categories";
+import { dossiers } from "./dossiers";
 import { generateAuthor } from "./generateAuthor";
+import { generateAvatar } from "./generateAvatar";
 import { generateCover } from "./generateCover";
+import { tags } from "./tags";
 
 export function generateArticle(): ArticleModel {
     const title = faker.lorem.sentence({ min: 2, max: 12 });
@@ -34,41 +34,19 @@ export function generateArticle(): ArticleModel {
         description: faker.lorem.paragraph({ min: 3, max: 6 }),
         authors: [generateAuthor()],
         cover: {
-            author: {
-                id: faker.number.int(),
-                name: faker.person.fullName(),
-                profiles: [
-                    {
-                        id: faker.number.int(),
-                        photo: generateAvatar(),
-                        platform: faker.word.noun(),
-                        url: faker.internet.url()
-                    }
-                ]
-            },
+            author: generateAuthor(),
             media: [generateCover()]
         },
         comments: [
             {
                 id: faker.number.int(),
-                author: {
-                    id: faker.number.int(),
-                    name: faker.person.fullName(),
-                    profiles: [
-                        {
-                            id: faker.number.int(),
-                            photo: generateAvatar(),
-                            platform: "x",
-                            url: faker.internet.url(),
-                        }
-                    ]
-                },
+                author: generateAuthor(),
                 content: faker.lorem.sentence({ min: 16, max: 24 })
             }
         ],
         content: <>
             {Array(faker.number.int({ min: 2, max: 8 })).fill(0).map(_ => {
-                return <p>
+                return <p key={faker.database.mongodbObjectId()}>
                     {faker.lorem.paragraph({ min: 12, max: 16 })}
                 </p>
             })}

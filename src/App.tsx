@@ -1,9 +1,9 @@
 import { Outlet } from "react-router";
+import { AppProvider } from "./components/App/AppProvider";
 import { Footer } from "./components/Footer/Footer";
 import { MenuBar } from "./components/MenuBar/MenuBar";
 import { MenuBarProvider } from "./components/MenuBar/MenuBarProvider";
 import { ThemeProvider } from "./components/Theme/ThemeProvider";
-import { AppProvider } from "./components/App/AppProvider";
 
 
 function App() {

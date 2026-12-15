@@ -4,7 +4,7 @@ import { Button } from "../Button/Button";
 import "./Pagination.css";
 
 export type PaginationProps = HTMLProps<HTMLDivElement> & {
-    pagination: {
+    pagination?: {
         pageCount: number,
         pageSize: number,
         page: number,

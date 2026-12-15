@@ -1,13 +1,13 @@
-import { MasterDetail, type MasterDetailItem } from "../MasterDetail/MasterDetail";
-import { MasterDetailProvider } from "../MasterDetail/MasterDetailProvider";
 import { FilterCategories } from "../FilterCategories/FilterCategories";
 import { FilterDossiers } from "../FilterDossiers/FilterDossiers";
 import { FilterTags } from "../FilterTags/FilterTags";
+import { DualView, type DualViewItem } from "../DualView/DualView";
+import { DualViewProvider } from "../DualView/DualViewProvider";
 import "./SearchPageFilter.css";
 
 export const SearchPageFilter = () => {
-    
-    const items: MasterDetailItem[] = [
+
+    const items: DualViewItem[] = [
         {
             label: "Categories",
             option: {
@@ -49,10 +49,13 @@ export const SearchPageFilter = () => {
         },
     ];
 
-    return <MasterDetailProvider >
-        <MasterDetail
+    return <DualViewProvider >
+
+        <DualView
+            id="SearchPageFilter"
             className="SearchPageFilter"
             backButtonLabel="back to filters"
             items={items} />
-    </MasterDetailProvider>
+
+    </DualViewProvider>
 }

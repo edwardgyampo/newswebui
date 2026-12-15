@@ -1,4 +1,5 @@
 import { type HTMLProps, type Ref } from "react";
+import { classNameFromList } from "../../helpers/classNameFromList";
 
 export type ViewProps = HTMLProps<HTMLDivElement> & {
     ref?: Ref<HTMLDivElement>,
@@ -6,13 +7,23 @@ export type ViewProps = HTMLProps<HTMLDivElement> & {
 };
 
 export const View = (props: ViewProps) => {
-    const { ref, as: Component = 'div', ...remainderProps } = props;
-    const className = [props.className, "View"].filter(b => b).join(" ");
+    let {
+        children,
+        className,
+        ref,
+        as: Component = 'div',
+        ...remainderProps
+    } = props;
+
+    className = classNameFromList([
+        className,
+        "View"
+    ]);
 
     return <Component
         {...remainderProps}
         ref={ref}
         className={className}>
-        {props.children}
+        {children}
     </Component>
 }

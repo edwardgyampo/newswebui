@@ -3,7 +3,7 @@ import type { BioModel } from "../models/BioModel"
 import { generateProfiles } from "./generateProfiles"
 
 
-export const generateBio = () : BioModel => {
+export const generateBio = (): BioModel => {
     return {
         id: faker.number.int(),
         name: faker.person.fullName(),

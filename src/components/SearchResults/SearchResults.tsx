@@ -1,12 +1,13 @@
-import { useContext, type ComponentProps, type HTMLProps } from "react";
+import { useContext, type HTMLProps } from "react";
 import { Loading } from "../Loading/Loading";
 import { NothingFound } from "../NothingFound/NothingFound";
+import type { PaginationProps } from "../Pagination";
 import { SearchContext } from "../Search/SearchProvider";
 import { SearchPagination } from "../SearchPagination/SearchPagination";
 import "./SearchResults.css";
 
 export const SearchResults = (props: HTMLProps<HTMLDivElement> & {
-    paginationProps?: ComponentProps<typeof SearchPagination>['paginationProps']
+    paginationProps: PaginationProps
 }) => {
     const searchCtx = useContext(SearchContext);
     const { className, paginationProps, ...remainderProps } = props;
@@ -35,7 +36,8 @@ export const SearchResults = (props: HTMLProps<HTMLDivElement> & {
                 </div>}
 
             <SearchPagination
-                paginationProps={paginationProps} />
+                className="SearchPage__pagination"
+                {...paginationProps} />
         </div>
 
     </div>
