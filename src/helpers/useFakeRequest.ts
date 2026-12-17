@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type FakeRequestArgs<T> = {
     fail?: boolean,
+    error?: Error,
     delay?: number,
     getData: () => T,
 };
@@ -27,11 +28,13 @@ export const useFakeRequest = <T>(initialArgs: FakeRequestArgs<T>) => {
         clearTimeout(timeoutId.current);
         latestArgsRef.current = args;
         setLoading(_ => true);
+        setData(_ => null);
+        setError(_ => null);
 
         timeoutId.current = setTimeout(() => {
             setError(_ =>
                 Boolean(args.fail)
-                    ? new Error("Fake error message.")
+                    ? args.error || new Error("Fake error message.")
                     : null
             );
             setData(_ =>

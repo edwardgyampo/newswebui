@@ -1,10 +1,8 @@
 import type { ArticleModel } from "../models/ArticleModel";
-import type { CategoryModel } from "../models/CategoryModel";
 import { generateArticle } from "./generateArticle";
 
 type args = {
-    qty: number,
-    categories: CategoryModel[];
+    qty: number
 };
 
 

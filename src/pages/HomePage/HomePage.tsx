@@ -7,9 +7,8 @@ import { StaggeredRender } from "../../components/StaggeredRender/StaggeredRende
 import { Trending } from "../../components/Trending/Trending"
 import { TrendingSkeleton } from "../../components/Trending/TrendingSkeleton"
 import { View } from "../../components/View/View"
-import { categories } from "../../data/categories"
 import { generateArticles } from "../../data/generateArticles"
-import { generateHome } from "../../data/generateHome"
+import { home } from "../../data/home"
 import { useFakeRequest } from "../../helpers/useFakeRequest"
 import "./HomePage.css"
 
@@ -17,18 +16,20 @@ export const HomePage = () => {
 
     const homePageRequest = useFakeRequest({
         getData: () => {
-            return generateHome();
+            return home;
+        },
+        fail: false,
+        error: {
+            name: "404 Error",
+            message: "Homepage Not Found"
         }
-    });    
+    });
 
 
     return <>
         {homePageRequest.error && <Page as="main">
             <Error
-                errorProps={{
-                    message: "Sorry! Something went wrong while loading the home page.",
-                    name: homePageRequest.error.name
-                }}
+                errorProps={homePageRequest.error}
                 buttonProps={{
                     onClick: () => homePageRequest.refetch(),
                     label: "Retry",
@@ -41,10 +42,8 @@ export const HomePage = () => {
                 <View>
                     <HeadlineSkeleton />
 
-                    <TrendingSkeleton articles={generateArticles({
-                        qty: 6,
-                        categories
-                    })} />
+                    <TrendingSkeleton
+                        articles={generateArticles({ qty: 6 })} />
 
                 </View>
 
@@ -52,14 +51,13 @@ export const HomePage = () => {
             </StaggeredRender>
         </Page>}
 
-        {homePageRequest.data &&
-            <Page as="main">
-                <Headline
-                    primaryArticle={homePageRequest.data.headline.featured}
-                    secondaryArticle={homePageRequest.data.headline.related} />
+        {homePageRequest.data && <Page as="main">
+            <Headline
+                primaryArticle={homePageRequest.data.headline.featured}
+                secondaryArticle={homePageRequest.data.headline.related} />
 
-                <Trending
-                    articles={homePageRequest.data.trending} />
-            </Page>}
+            <Trending
+                articles={homePageRequest.data.trending} />
+        </Page>}
     </>
 }
