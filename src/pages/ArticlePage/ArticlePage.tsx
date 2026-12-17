@@ -6,7 +6,7 @@ import { HorizontalList } from "../../components/HorizontalList/HorizontalList"
 import { Image } from "../../components/Image/Image"
 import { Link } from "../../components/Link/Link"
 import { Page } from "../../components/Page/Page"
-import { StaggeredRender } from "../../components/StaggeredRender/StaggeredRender"
+import { ScrollTo } from "../../components/ScrollTo"
 import { TrendingArticle } from "../../components/TrendingArticle/TrendingArticle"
 import { getArticleById } from "../../data/getArticleById"
 import { site } from "../../data/site"
@@ -16,7 +16,6 @@ import { type ArticleModel } from "../../models/ArticleModel"
 import { type SiteModel } from "../../models/SiteModel"
 import "./ArticlePage.css"
 import { ArticlePageSkeleton } from "./ArticlePageSkeleton"
-import { ScrollTo } from "../../components/ScrollTo"
 
 export const ArticlePage = () => {
     const navigate = useNavigate();
