@@ -67,96 +67,92 @@ export const ArticlePage = () => {
         {isPageReady
             ? <ArticlePageSkeleton />
             : articleRequest.data && siteRequest.data && <Page key={articleRequest.data?.documentId} {...pageProps}>
-                <StaggeredRender delay={1000}>
-                    <>
-                        <HorizontalList className="ArticlePage__tags">
-                            {articleRequest.data.tags?.slice(0, 9).map?.(tag =>
-                                <Link
-                                    key={tag.id}
-                                    className="ArticlePage__tag"
-                                    label={tag?.name}
-                                    to={`/search?tags=${tag?.name}`} />
-                            )}
-                        </HorizontalList>
+                <HorizontalList className="ArticlePage__tags">
+                    {articleRequest.data.tags?.slice(0, 9).map?.(tag =>
+                        <Link
+                            key={tag.id}
+                            className="ArticlePage__tag"
+                            label={tag?.name}
+                            to={`/search?tags=${tag?.name}`} />
+                    )}
+                </HorizontalList>
 
-                        <main>
-                            {articleRequest.data.subtitle && <h2 className="ArticlePage__caption">
-                                {articleRequest.data.subtitle}
-                            </h2>}
+                <main>
+                    {articleRequest.data.subtitle && <h2 className="ArticlePage__caption">
+                        {articleRequest.data.subtitle}
+                    </h2>}
 
-                            <h1 className="ArticlePage__title">
-                                {articleRequest.data.title}
-                            </h1>
+                    <h1 className="ArticlePage__title">
+                        {articleRequest.data.title}
+                    </h1>
 
-                            <p className="ArticlePage__description">
-                                {articleRequest.data.description}
-                            </p>
+                    <p className="ArticlePage__description">
+                        {articleRequest.data.description}
+                    </p>
 
-                            <div className="ArticlePage__authorLabel">
-                                <span>by&nbsp;</span>
+                    <div className="ArticlePage__authorLabel">
+                        <span>by&nbsp;</span>
+                        <ReactRouterLink
+                            className="ArticlePage__authorFullName"
+                            target="_blank"
+                            to={articleRequest.data.authors?.[0].profiles?.[0].url}>
+                            {articleRequest.data.authors?.[0]?.name}
+                        </ReactRouterLink>
+                    </div>
+
+                    <div className="ArticlePage__publishedOn">
+                        Published on&nbsp;{formatDate({ date: articleRequest.data.publishedAt })}
+                    </div>
+
+                    <div className="ArticlePage__imageContainer">
+
+                        <Image
+                            alt={articleRequest.data.cover?.media?.[0]?.alt}
+                            {...cover ? { src: cover.formats?.large.url } : {}} />
+
+                    </div>
+
+                    <div className="ArticlePage__imageLabel">
+                        <span className="ArticlePage__imageTitle">
+                            {articleRequest.data.cover?.media?.[0]?.caption}
+                        </span>
+
+                        {articleRequest.data.cover?.author &&
+                            <span className="ArticlePage__imageAuthor">
+                                <span>Photo by&nbsp;</span>
+
                                 <ReactRouterLink
-                                    className="ArticlePage__authorFullName"
+                                    className="ArticlePage__imageAuthorFullName"
                                     target="_blank"
-                                    to={articleRequest.data.authors?.[0].profiles?.[0].url}>
-                                    {articleRequest.data.authors?.[0]?.name}
+                                    to={articleRequest.data.cover?.author?.profiles?.[0].url}>
+                                    {articleRequest.data.cover?.author?.name}
                                 </ReactRouterLink>
-                            </div>
+                            </span>}
+                    </div>
 
-                            <div className="ArticlePage__publishedOn">
-                                Published on&nbsp;{formatDate({ date: articleRequest.data.publishedAt })}
-                            </div>
+                    <div className="ArticlePage__richText">
+                        {articleRequest.data.content && <BlocksRenderer
+                            content={articleRequest.data.content} />}
+                    </div>
+                </main>
 
-                            <div className="ArticlePage__imageContainer">
+                <div className="ArticlePage__recommended">
+                    <p className="ArticlePage__recommendedTitle">
+                        Recommended Articles
+                    </p>
 
-                                <Image
-                                    alt={articleRequest.data.cover?.media?.[0]?.alt}
-                                    {...cover ? { src: cover.formats?.large.url } : {}} />
+                    <div className="ArticlePage__recommendedTopics">
+                        {siteRequest.data.recommendedArticles
+                            .filter(recommendedArticle => recommendedArticle.documentId !== article.documentId)
+                            .map((article, i) =>
+                                <TrendingArticle
+                                    key={i}
+                                    articleProps={article}
+                                    variant="compact" />)}
+                    </div>
+                </div>
 
-                            </div>
-
-                            <div className="ArticlePage__imageLabel">
-                                <span className="ArticlePage__imageTitle">
-                                    {articleRequest.data.cover?.media?.[0]?.caption}
-                                </span>
-
-                                {articleRequest.data.cover?.author &&
-                                    <span className="ArticlePage__imageAuthor">
-                                        <span>Photo by&nbsp;</span>
-
-                                        <ReactRouterLink
-                                            className="ArticlePage__imageAuthorFullName"
-                                            target="_blank"
-                                            to={articleRequest.data.cover?.author?.profiles?.[0].url}>
-                                            {articleRequest.data.cover?.author?.name}
-                                        </ReactRouterLink>
-                                    </span>}
-                            </div>
-
-                            <div className="ArticlePage__richText">
-                                {articleRequest.data.content && <BlocksRenderer
-                                    content={articleRequest.data.content} />}
-                            </div>
-                        </main>
-
-                        <div className="ArticlePage__recommended">
-                            <p className="ArticlePage__recommendedTitle">
-                                Recommended Articles
-                            </p>
-
-                            <div className="ArticlePage__recommendedTopics">
-                                {siteRequest.data.recommendedArticles
-                                    .filter(recommendedArticle => recommendedArticle.documentId !== article.documentId)
-                                    .map((article, i) =>
-                                        <TrendingArticle
-                                            key={i}
-                                            articleProps={article}
-                                            variant="compact" />)}
-                            </div>
-                        </div>
-                    </>
-
-                    <ScrollTo top={0} behavior="smooth" />
-                </StaggeredRender>
+                <ScrollTo top={0} behavior="smooth" />
             </Page>}
     </>
 }
